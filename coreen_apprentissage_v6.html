@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국어 — Vocabulaire Coréen</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f13;
+    --surface: #18181f;
+    --surface2: #22222c;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --accent: #c084fc;
+    --accent2: #818cf8;
+    --success: #34d399;
+    --danger: #f87171;
+    --warning: #fbbf24;
+    --card-correct: rgba(52,211,153,0.12);
+    --card-wrong: rgba(248,113,113,0.12);
+    --card-hover: rgba(192,132,252,0.08);
+  }
+  body.light {
+    --bg: #f5f4f8;
+    --surface: #ffffff;
+    --surface2: #ede9f5;
+    --border: rgba(0,0,0,0.08);
+    --text: #1a1a2e;
+    --muted: #7070a0;
+    --accent: #9333ea;
+    --accent2: #6366f1;
+    --success: #059669;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --card-correct: rgba(5,150,105,0.10);
+    --card-wrong: rgba(220,38,38,0.08);
+    --card-hover: rgba(147,51,234,0.06);
+  }
+  body.light .grain { display: none; }
+  /* Theme toggle */
+  .theme-toggle { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 0.75rem; cursor: pointer; color: var(--muted); transition: all 0.2s; font-family: 'Sora', sans-serif; }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+  /* Keyboard input mode */
+  .typing-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 1.5rem 1.5rem; margin-bottom: 1rem; animation: fadeIn 0.25s ease; }
+  .typing-prompt { text-align: center; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .typing-word-en { text-align: center; font-size: 1.5rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+  .typing-word-hint { text-align: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 1.25rem; font-style: italic; }
+  .typing-input-wrap { position: relative; margin-bottom: 1rem; }
+  .typing-input { width: 100%; background: var(--surface2); border: 2px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--text); font-family: 'Noto Sans KR', sans-serif; font-size: 1.3rem; text-align: center; outline: none; transition: border-color 0.2s; }
+  .typing-input:focus { border-color: var(--accent); }
+  .typing-input.correct-input { border-color: var(--success); background: var(--card-correct); color: var(--success); }
+  .typing-input.wrong-input { border-color: var(--danger); background: var(--card-wrong); }
+  .typing-hint-btn { font-size: 0.7rem; color: var(--muted); background: none; border: none; cursor: pointer; text-decoration: underline; display: block; margin: 0 auto 0.75rem; font-family: 'Sora', sans-serif; }
+  .typing-hint-btn:hover { color: var(--accent); }
+  .typing-correction { text-align: center; font-family: 'Noto Sans KR', sans-serif; font-size: 1.1rem; color: var(--danger); margin-bottom: 0.5rem; animation: fadeIn 0.2s ease; }
+  .typing-roman { text-align: center; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.75rem; }
+  /* Activity heatmap */
+  .heatmap-wrap { overflow-x: auto; padding-bottom: 0.5rem; }
+  .heatmap-grid { display: flex; gap: 3px; align-items: flex-end; }
+  .heatmap-col { display: flex; flex-direction: column; gap: 3px; }
+  .heatmap-cell { width: 13px; height: 13px; border-radius: 2px; background: var(--surface2); transition: background 0.2s; cursor: default; }
+  .heatmap-cell.h1 { background: rgba(192,132,252,0.25); }
+  .heatmap-cell.h2 { background: rgba(192,132,252,0.5); }
+  .heatmap-cell.h3 { background: rgba(192,132,252,0.75); }
+  .heatmap-cell.h4 { background: var(--accent); }
+  body.light .heatmap-cell { background: #e5e1f0; }
+  body.light .heatmap-cell.h1 { background: rgba(147,51,234,0.2); }
+  body.light .heatmap-cell.h2 { background: rgba(147,51,234,0.45); }
+  body.light .heatmap-cell.h3 { background: rgba(147,51,234,0.7); }
+  body.light .heatmap-cell.h4 { background: var(--accent); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); opacity: 0.4; }
+  .app { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .logo { display: flex; align-items: baseline; gap: 12px; }
+  .logo-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 1.6rem; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .logo-sub { font-size: 0.78rem; font-weight: 300; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .stats-bar { display: flex; gap: 1.5rem; align-items: center; }
+  .stat { text-align: center; }
+  .stat-val { font-family: 'DM Mono', monospace; font-size: 1.1rem; font-weight: 500; color: var(--accent); }
+  .stat-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .section-title { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .day-selector { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 2rem; }
+  .day-btn { font-family: 'DM Mono', monospace; font-size: 0.72rem; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.15s; }
+  .day-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .day-btn.active { background: rgba(192,132,252,0.15); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+  .day-btn.done { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3); color: var(--success); }
+  .day-btn.review { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); color: var(--warning); }
+  .game-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .day-label { font-size: 0.85rem; color: var(--muted); }
+  .day-label span { font-family: 'DM Mono', monospace; color: var(--accent); font-size: 1rem; }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; }
+  .progress-bar { width: 120px; height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width 0.4s ease; }
+  .progress-txt { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+  .mode-badge { font-size: 0.65rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .mode-new { background: rgba(129,140,248,0.15); color: var(--accent2); border: 1px solid rgba(129,140,248,0.3); }
+  .mode-review { background: rgba(251,191,36,0.12); color: var(--warning); border: 1px solid rgba(251,191,36,0.25); }
+  .match-game { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 2rem; }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-col-title { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 4px; }
+  .match-card { padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; transition: all 0.18s; min-height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; user-select: none; position: relative; overflow: hidden; }
+  .match-card:hover:not(.matched):not(.wrong-flash) { border-color: rgba(192,132,252,0.4); background: var(--card-hover); transform: translateY(-1px); }
+  .match-card.selected { border-color: var(--accent); background: rgba(192,132,252,0.15); box-shadow: 0 0 0 2px rgba(192,132,252,0.2); }
+  .match-card.matched { border-color: rgba(52,211,153,0.4); background: var(--card-correct); cursor: default; opacity: 0.7; }
+  .match-card.wrong-flash { border-color: var(--danger); background: var(--card-wrong); animation: shake 0.35s ease; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  .kr-word { font-family: 'Noto Sans KR', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--text); }
+  .en-word { font-size: 0.9rem; color: var(--muted); font-weight: 300; }
+  .match-card.matched .kr-word, .match-card.matched .en-word { color: var(--success); }
+  .hint-row { display: flex; gap: 8px; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .hint-tag { font-size: 0.65rem; padding: 3px 9px; border-radius: 4px; background: var(--surface2); color: var(--muted); font-family: 'DM Mono', monospace; border: 1px solid var(--border); cursor: pointer; transition: all 0.15s; }
+  .hint-tag:hover { color: var(--text); border-color: var(--border); }
+  .action-row { display: flex; gap: 10px; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+  .btn { font-family: 'Sora', sans-serif; font-size: 0.82rem; font-weight: 600; padding: 10px 22px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s; letter-spacing: 0.03em; }
+  .btn:hover { background: var(--surface2); border-color: rgba(255,255,255,0.12); }
+  .btn-primary { background: rgba(192,132,252,0.18); border-color: rgba(192,132,252,0.4); color: var(--accent); }
+  .btn-primary:hover { background: rgba(192,132,252,0.28); border-color: var(--accent); }
+  .btn-danger { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.3); color: var(--danger); }
+  .result-screen { text-align: center; padding: 2rem 1rem; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .result-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .result-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .result-stats { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; }
+  .result-stat { text-align: center; }
+  .result-stat-val { font-family: 'DM Mono', monospace; font-size: 1.6rem; font-weight: 500; }
+  .result-stat-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .review-words { margin-top: 2rem; }
+  .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 0.75rem; }
+  .review-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .review-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 1rem; font-weight: 500; }
+  .review-en { font-size: 0.75rem; color: var(--muted); }
+  .score-ring { display: inline-block; width: 72px; height: 72px; margin: 0 auto 1rem; position: relative; }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 1rem; font-weight: 500; color: var(--accent); }
+  .tab-bar { display: flex; gap: 4px; background: var(--surface); border-radius: 10px; padding: 4px; border: 1px solid var(--border); margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab { flex: 1; min-width: 70px; padding: 7px 8px; border-radius: 7px; font-size: 0.72rem; font-weight: 400; cursor: pointer; border: none; background: transparent; color: var(--muted); transition: all 0.15s; font-family: 'Sora', sans-serif; }
+  .tab.active { background: var(--surface2); color: var(--text); }
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 0.9rem; }
+  .scroll-days { max-height: 120px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--surface2) transparent; }
+  .badge-pos { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 6px; border-radius: 3px; margin-top: 2px; }
+  .pos-noun { background: rgba(129,140,248,0.12); color: var(--accent2); }
+  .pos-verb { background: rgba(52,211,153,0.1); color: var(--success); }
+  .pos-adjective { background: rgba(251,191,36,0.1); color: var(--warning); }
+  .pos-expression { background: rgba(192,132,252,0.12); color: var(--accent); }
+  .pos-adverb { background: rgba(248,113,113,0.1); color: var(--danger); }
+  .pos-numeral { background: rgba(14,165,233,0.1); color: #38bdf8; }
+  .pos-pronoun { background: rgba(161,161,170,0.1); color: #a1a1aa; }
+  .pos-custom { background: rgba(52,211,153,0.12); color: #6ee7b7; }
+  .eval-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 1.5rem 1.25rem; margin-bottom: 1rem; animation: fadeIn 0.25s ease; }
+  .eval-sentence { font-family: 'Noto Sans KR', sans-serif; font-size: 1.3rem; font-weight: 500; color: var(--text); line-height: 1.6; text-align: center; margin-bottom: 0.4rem; }
+  .eval-blank { display: inline-block; min-width: 80px; border-bottom: 2px solid var(--accent); color: transparent; user-select: none; margin: 0 4px; }
+  .eval-translation { font-size: 0.78rem; color: var(--muted); text-align: center; margin-bottom: 1.25rem; font-style: italic; }
+  .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0.5rem; }
+  .qcm-btn { font-family: 'Sora', sans-serif; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 0.82rem; cursor: pointer; transition: all 0.15s; text-align: left; line-height: 1.3; display: flex; align-items: center; gap: 10px; }
+  .qcm-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(192,132,252,0.1); }
+  .qcm-btn.correct { border-color: var(--success); background: rgba(52,211,153,0.15); color: var(--success); }
+  .qcm-btn.wrong { border-color: var(--danger); background: rgba(248,113,113,0.12); color: var(--danger); }
+  .qcm-btn:disabled { cursor: default; opacity: 0.85; }
+  .qcm-letter { font-family: 'DM Mono', monospace; font-size: 0.65rem; font-weight: 600; width: 20px; height: 20px; border-radius: 4px; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--muted); transition: all 0.15s; }
+  .qcm-btn:hover:not(:disabled) .qcm-letter { background: rgba(192,132,252,0.2); color: var(--accent); }
+  .qcm-btn.correct .qcm-letter { background: rgba(52,211,153,0.2); color: var(--success); }
+  .qcm-btn.wrong .qcm-letter { background: rgba(248,113,113,0.2); color: var(--danger); }
+  .eval-feedback { margin-top: 0.75rem; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; animation: fadeIn 0.2s ease; display: flex; align-items: flex-start; gap: 8px; }
+  .eval-feedback.good { background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.25); color: var(--success); }
+  .eval-feedback.bad { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.2); color: var(--danger); }
+  .eval-counter { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); text-align: center; margin-bottom: 0.75rem; }
+  .eval-pending-banner { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.25); border-radius: 10px; padding: 12px 16px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; font-size: 0.82rem; }
+  .eval-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); flex-shrink: 0; animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+  .mastery-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.65rem; padding: 3px 9px; border-radius: 20px; font-weight: 600; letter-spacing: 0.04em; }
+  .mastery-0 { background: rgba(248,113,113,0.12); color: var(--danger); border: 1px solid rgba(248,113,113,0.25); }
+  .mastery-1 { background: rgba(251,191,36,0.1); color: var(--warning); border: 1px solid rgba(251,191,36,0.25); }
+  .mastery-2 { background: rgba(52,211,153,0.1); color: var(--success); border: 1px solid rgba(52,211,153,0.25); }
+  /* SRS next-review badge */
+  .srs-badge { font-size: 0.6rem; color: var(--muted); margin-top: 3px; font-family: 'DM Mono', monospace; }
+  /* Custom words panel */
+  .custom-form { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .form-input { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px; color: var(--text); font-family: 'Sora', sans-serif; font-size: 0.82rem; width: 100%; outline: none; transition: border-color 0.15s; }
+  .form-input:focus { border-color: var(--accent); }
+  .form-input::placeholder { color: var(--muted); }
+  select.form-input { cursor: pointer; }
+  .custom-list { display: flex; flex-direction: column; gap: 6px; margin-top: 1rem; }
+  .custom-item { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+  .custom-item-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 0.95rem; font-weight: 500; flex: 1; }
+  .custom-item-en { font-size: 0.8rem; color: var(--muted); flex: 1; }
+  .custom-del { font-size: 0.7rem; color: var(--danger); cursor: pointer; padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(248,113,113,0.25); background: rgba(248,113,113,0.08); }
+  .srs-info-box { background: rgba(129,140,248,0.08); border: 1px solid rgba(129,140,248,0.2); border-radius: 10px; padding: 12px 16px; margin-bottom: 1.5rem; font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .srs-info-box strong { color: var(--accent2); }
+  /* Romanization */
+  .roman { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.03em; margin-top: 2px; opacity: 0.75; }
+  /* Favorite star */
+  .fav-star { cursor: pointer; font-size: 1rem; line-height: 1; transition: transform 0.15s; user-select: none; }
+  .fav-star:hover { transform: scale(1.25); }
+  .fav-star.active { color: #fbbf24; }
+  /* Sentence mode */
+  .sentence-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem; animation: fadeIn 0.25s ease; }
+  .sentence-kr { font-family: 'Noto Sans KR', sans-serif; font-size: 1.2rem; font-weight: 500; color: var(--text); line-height: 1.7; text-align: center; margin-bottom: 0.5rem; }
+  .sentence-blank { display: inline-block; min-width: 70px; border-bottom: 2px solid var(--accent); margin: 0 3px; vertical-align: bottom; }
+  .sentence-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem; }
+  .sentence-opt { font-family: 'Noto Sans KR', sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 1rem; cursor: pointer; transition: all 0.15s; text-align: center; }
+  .sentence-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(192,132,252,0.1); }
+  .sentence-opt.correct { border-color: var(--success); background: rgba(52,211,153,0.15); color: var(--success); }
+  .sentence-opt.wrong { border-color: var(--danger); background: rgba(248,113,113,0.12); color: var(--danger); }
+  /* Favorites panel */
+  .fav-empty { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.88rem; }
+  /* Export/Import row */
+  .data-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logo-kr">한국어</div>
+      <div class="logo-sub">apprentissage v5</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ Clair</button>
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-val" id="total-done">0</div>
+          <div class="stat-lbl">Appris</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="streak-val">0</div>
+          <div class="stat-lbl">Série</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="days-done-val">0</div>
+          <div class="stat-lbl">Jours</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('learn')" id="tab-learn">Apprendre</button>
+    <button class="tab" onclick="showTab('srs')" id="tab-srs">SRS <span id="srs-badge" style="display:none;background:var(--danger);color:#fff;font-size:0.6rem;padding:1px 6px;border-radius:10px;margin-left:3px;font-weight:600">!</span></button>
+    <button class="tab" onclick="showTab('phrases')" id="tab-phrases">Phrases</button>
+    <button class="tab" onclick="showTab('typing')" id="tab-typing">Écriture</button>
+    <button class="tab" onclick="showTab('review')" id="tab-review">Révision</button>
+    <button class="tab" onclick="showTab('favorites')" id="tab-favorites">⭐</button>
+    <button class="tab" onclick="showTab('custom')" id="tab-custom">+ Mots</button>
+    <button class="tab" onclick="showTab('progress')" id="tab-progress">Progrès</button>
+  </div>
+
+  <div id="panel-learn">
+    <div class="section-title">Choisir un jour</div>
+    <div class="day-selector scroll-days" id="day-selector"></div>
+    <div id="game-area"></div>
+  </div>
+
+  <div id="panel-srs" style="display:none">
+    <div class="section-title">Répétition espacée (SRS)</div>
+    <div id="srs-area"></div>
+  </div>
+
+  <div id="panel-phrases" style="display:none">
+    <div class="section-title">Mode Phrases — Complète la phrase</div>
+    <div id="phrases-area"></div>
+  </div>
+
+  <div id="panel-typing" style="display:none">
+    <div class="section-title">Écriture — Tape le mot coréen</div>
+    <div id="typing-area"></div>
+  </div>
+
+  <div id="panel-favorites" style="display:none">
+    <div class="section-title">Mes favoris ⭐</div>
+    <div id="favorites-area"></div>
+  </div>
+
+  <div id="panel-review" style="display:none">
+    <div class="section-title">Révision des erreurs</div>
+    <div id="review-area"></div>
+  </div>
+
+  <div id="panel-custom" style="display:none">
+    <div class="section-title">Ajouter mes propres mots</div>
+    <div id="custom-area"></div>
+  </div>
+
+  <div id="panel-progress" style="display:none">
+    <div class="section-title">Progression globale</div>
+    <div id="progress-area"></div>
+  </div>
+</div>
+
+<script>
+// ─── VOCAB DATA ────────────────────────────────────────────────────────────────
+const VOCAB_RAW = [
+["사람","person","noun","좋은 사람을 만났어요."],["가족","family","noun","가족이 함께 살아요."],["친구","friend","noun","친구를 만났어요."],["아이","child","noun","아이들이 놀아요."],["아기","baby","noun","아기가 웃어요."],["남자","man","noun","그 남자는 키가 커요."],["여자","woman","noun","여자가 와요."],["부모","parents","noun","부모님을 사랑해요."],["아빠","father","noun","아빠가 일해요."],["엄마","mother","noun","엄마가 요리해요."],
+["형","older brother (M)","noun","형이 공부해요."],["누나","older sister (M)","noun","누나가 예뻐요."],["오빠","older brother (F)","noun","오빠가 와요."],["언니","older sister (F)","noun","언니가 웃어요."],["동생","younger sibling","noun","동생이 자요."],["할아버지","grandfather","noun","할아버지가 신문을 봐요."],["할머니","grandmother","noun","할머니가 TV를 봐요."],["남편","husband","noun","남편이 집에 있어요."],["아내","wife","noun","아내가 요리해요."],["사람들","people","noun","사람들이 많아요."],
+["직원","employee","noun","직원이 친절해요."],["사장","boss","noun","사장이 회의해요."],["학생","student","noun","학생이 공부해요."],["선생님","teacher","noun","선생님이 친절해요."],["회사원","office worker","noun","회사원이에요."],["경찰","police officer","noun","경찰이 도와줘요."],["의사","doctor","noun","의사가 진료해요."],["간호사","nurse","noun","간호사가 친절해요."],["운전사","driver","noun","운전사가 버스를 운전해요."],["요리사","chef","noun","요리사가 맛있게 요리해요."],
+["배우","actor","noun","배우가 연기해요."],["가수","singer","noun","가수가 노래해요."],["작가","writer","noun","작가가 책을 써요."],["화가","painter","noun","화가가 그림을 그려요."],["이웃","neighbor","noun","이웃이 인사해요."],["손님","customer","noun","손님이 왔어요."],["주인","owner","noun","주인이 친절해요."],["친척","relative","noun","친척이 많아요."],["아이들","children","noun","아이들이 놀이터에서 놀아요."],["어른","adult","noun","어른이 이야기해요."],
+["집","house","noun","집이 커요."],["방","room","noun","방이 깨끗해요."],["거실","living room","noun","거실에 TV가 있어요."],["부엌","kitchen","noun","부엌에서 요리해요."],["화장실","bathroom","noun","화장실이 어디예요?"],["침대","bed","noun","침대에서 자요."],["의자","chair","noun","의자에 앉아요."],["책상","desk","noun","책상 위에 책이 있어요."],["소파","sofa","noun","소파에 앉아요."],["문","door","noun","문을 열어요."],
+["창문","window","noun","창문을 닫아요."],["벽","wall","noun","벽이 하얘요."],["천장","ceiling","noun","천장이 높아요."],["바닥","floor","noun","바닥이 깨끗해요."],["냉장고","refrigerator","noun","냉장고에 우유가 있어요."],["세탁기","washing machine","noun","세탁기가 고장났어요."],["TV","television","noun","TV를 봐요."],["컴퓨터","computer","noun","컴퓨터를 사용해요."],["전화기","phone","noun","전화기를 써요."],["전등","light","noun","전등을 켜요."],
+["에어컨","air conditioner","noun","에어컨을 꺼요."],["선풍기","fan","noun","선풍기가 돌아요."],["리모컨","remote control","noun","리모컨을 눌러요."],["커튼","curtain","noun","커튼을 열어요."],["식탁","table","noun","식탁 위에 밥이 있어요."],["냄비","pot","noun","냄비에 국이 있어요."],["프라이팬","frying pan","noun","프라이팬에 계란을 부쳐요."],["컵","cup","noun","컵에 물이 있어요."],["접시","plate","noun","접시에 밥을 담아요."],["숟가락","spoon","noun","숟가락으로 먹어요."],
+["젓가락","chopsticks","noun","젓가락으로 밥을 먹어요."],["포크","fork","noun","포크로 케이크를 먹어요."],["칼","knife","noun","칼로 자르세요."],["냄비뚜껑","lid","noun","뚜껑을 덮어요."],["수건","towel","noun","수건으로 닦아요."],["비누","soap","noun","비누로 손을 씻어요."],["치약","toothpaste","noun","치약을 짜요."],["칫솔","toothbrush","noun","칫솔로 양치해요."],["거울","mirror","noun","거울을 봐요."],["휴지","tissue","noun","휴지를 사용해요."],
+["쓰레기","trash","noun","쓰레기를 버려요."],["열쇠","key","noun","열쇠를 잃어버렸어요."],["지갑","wallet","noun","지갑에 돈이 있어요."],["돈","money","noun","돈이 없어요."],["카드","card","noun","카드로 결제해요."],["가방","bag","noun","가방이 예뻐요."],["옷","clothes","noun","옷을 입어요."],["신발","shoes","noun","신발을 신어요."],["모자","hat","noun","모자를 써요."],["안경","glasses","noun","안경을 써요."],
+["우산","umbrella","noun","비가 와서 우산을 써요."],["책","book","noun","책을 읽어요."],["노트","notebook","noun","노트에 써요."],["연필","pencil","noun","연필로 글을 써요."],["펜","pen","noun","펜으로 써요."],["지우개","eraser","noun","지우개로 지워요."],["종이","paper","noun","종이에 써요."],["가위","scissors","noun","가위로 자르세요."],["풀","glue","noun","풀로 붙여요."],["편지","letter","noun","편지를 써요."],
+["시간","time","noun","시간이 없어요."],["오늘","today","noun","오늘은 날씨가 좋아요."],["내일","tomorrow","noun","내일 봐요."],["어제","yesterday","noun","어제 친구를 만났어요."],["지금","now","noun","지금 가요."],["나중에","later","noun","나중에 이야기해요."],["아침","morning","noun","아침에 일어나요."],["점심","lunch","noun","점심을 먹어요."],["저녁","evening","noun","저녁에 집에 가요."],["밤","night","noun","밤에 자요."],
+["새벽","dawn","noun","새벽에 일어나요."],["주","week","noun","일주일에 세 번 운동해요."],["월요일","Monday","noun","월요일에 학교에 가요."],["화요일","Tuesday","noun","화요일에 수업이 있어요."],["수요일","Wednesday","noun","수요일에 친구를 만나요."],["목요일","Thursday","noun","목요일에 일해요."],["금요일","Friday","noun","금요일에 영화 봐요."],["토요일","Saturday","noun","토요일에 쉬어요."],["일요일","Sunday","noun","일요일에 교회에 가요."],["달","month","noun","한 달이 지났어요."],
+["년","year","noun","일 년이 빨리 가요."],["계절","season","noun","봄이 왔어요."],["봄","spring","noun","봄에는 꽃이 펴요."],["여름","summer","noun","여름에 덥어요."],["가을","autumn","noun","가을에 단풍이 예뻐요."],["겨울","winter","noun","겨울에 눈이 와요."],["날씨","weather","noun","날씨가 좋아요."],["비","rain","noun","비가 와요."],["눈","snow","noun","눈이 내려요."],["바람","wind","noun","바람이 불어요."],
+["해","sun","noun","해가 떠요."],["별","star","noun","별이 보여요."],["하늘","sky","noun","하늘이 맑아요."],["구름","cloud","noun","구름이 많아요."],["산","mountain","noun","산에 가요."],["강","river","noun","강에서 놀아요."],["바다","sea","noun","바다에 가요."],["호수","lake","noun","호수 옆에서 쉬어요."],["꽃","flower","noun","꽃이 예뻐요."],["나무","tree","noun","나무가 커요."],
+["돌","stone","noun","돌을 던져요."],["모래","sand","noun","모래가 부드러워요."],["숲","forest","noun","숲에 나무가 많아요."],["길","road","noun","길이 막혀요."],["거리","street","noun","거리에 사람이 많아요."],["도시","city","noun","서울은 큰 도시예요."],["시골","countryside","noun","시골은 조용해요."],["공원","park","noun","공원에서 산책해요."],["학교","school","noun","학교에 가요."],["병원","hospital","noun","병원에 가요."],
+["은행","bank","noun","은행에서 돈을 찾아요."],["우체국","post office","noun","우체국에서 편지를 보내요."],["편의점","convenience store","noun","편의점에서 물을 사요."],["식당","restaurant","noun","식당에서 밥을 먹어요."],["카페","café","noun","카페에서 커피 마셔요."],["마트","market","noun","마트에서 장 봐요."],["서점","bookstore","noun","서점에서 책을 사요."],["도서관","library","noun","도서관에서 공부해요."],["공항","airport","noun","공항에 가요."],["호텔","hotel","noun","호텔에서 쉬어요."],
+["경찰서","police station","noun","경찰서가 가까워요."],["약국","pharmacy","noun","약국에서 약을 사요."],["미용실","hair salon","noun","미용실에 가요."],["교회","church","noun","교회에 가요."],["사원","temple","noun","사원에 가요."],["버스","bus","noun","버스를 타요."],["기차","train","noun","기차를 타요."],["지하철","subway","noun","지하철역이 멀어요."],["비행기","airplane","noun","비행기를 타요."],["택시","taxi","noun","택시를 불러요."],
+["자동차","car","noun","자동차를 운전해요."],["자전거","bicycle","noun","자전거를 타요."],["배","boat","noun","배를 타요."],["신호등","traffic light","noun","신호등이 빨개요."],["교차로","intersection","noun","교차로에서 멈춰요."],["왼쪽","left","noun","왼쪽으로 가요."],["오른쪽","right","noun","오른쪽으로 가요."],["앞","front","noun","앞에 있어요."],["뒤","back","noun","뒤를 봐요."],["위","up","noun","위를 봐요."],
+["아래","down","noun","아래에 떨어졌어요."],["안","inside","noun","가방 안에 있어요."],["밖","outside","noun","밖에 나가요."],["옆","side","noun","옆에 있어요."],["근처","nearby","noun","근처에 가게가 있어요."],["여기","here","noun","여기에 앉아요."],["저기","there","noun","저기에 있어요."],["거기","that place","noun","거기에 가요."],["기분","mood","noun","기분이 좋아요."],["감정","emotion","noun","감정을 표현해요."],
+["사랑","love","noun","사랑을 느껴요."],["행복","happiness","noun","행복하게 살아요."],["슬픔","sadness","noun","슬픔을 참아요."],["분노","anger","noun","분노를 조절해요."],["기쁨","joy","noun","기쁨이 가득해요."],["두려움","fear","noun","두려움을 이겨요."],["걱정","worry","noun","걱정이 많아요."],["자신감","confidence","noun","자신감이 생겼어요."],["용기","courage","noun","용기를 내요."],["희망","hope","noun","희망을 가져요."],
+["평화","peace","noun","평화롭게 살아요."],["자부심","pride","noun","자부심을 느껴요."],["질투","jealousy","noun","질투하지 마요."],["선물","present","noun","생일 선물을 받았어요."],["이메일","email","noun","이메일을 보냈어요."],["생각","thought","noun","좋은 생각이에요."],["꿈","dream","noun","꿈을 꿨어요."],["이야기","story","noun","재미있는 이야기를 들었어요."],["질문","question","noun","질문이 있어요."],["대답","answer","noun","대답해 주세요."],
+["문제","problem","noun","문제를 풀어요."],["답","answer","noun","정답이에요."],["공부","study","noun","공부가 재미있어요."],["숙제","homework","noun","숙제를 했어요."],["시험","test","noun","시험을 봐요."],["성적","grade","noun","성적이 좋아요."],["대학","university","noun","대학에서 공부해요."],["교실","classroom","noun","교실이 깨끗해요."],["칠판","blackboard","noun","칠판에 글을 써요."],["교수","professor","noun","교수가 강의해요."],
+["수업","class","noun","수업이 시작해요."],["휴가","vacation","noun","휴가를 가요."],["방학","school vacation","noun","방학이에요."],["회사","company","noun","회사에 다녀요."],["직장","workplace","noun","직장에서 일해요."],["회의","meeting","noun","회의를 해요."],["프로젝트","project","noun","프로젝트를 끝냈어요."],["보고서","report","noun","보고서를 써요."],["계획","plan","noun","계획을 세워요."],["목표","goal","noun","목표를 정해요."],
+["성공","success","noun","성공했어요."],["실패","failure","noun","실패했어요."],["기회","opportunity","noun","좋은 기회예요."],["도전","challenge","noun","새로운 도전이에요."],["노력","effort","noun","노력을 해요."],["결과","result","noun","결과가 좋아요."],["해결","solution","noun","문제를 해결했어요."],["약속","appointment","noun","약속이 있어요."],["회의실","meeting room","noun","회의실에 들어가요."],["동료","colleague","noun","동료가 도와줘요."],
+["팀","team","noun","우리 팀이에요."],["리더","leader","noun","리더가 회의를 해요."],["서비스","service","noun","서비스가 좋아요."],["가격","price","noun","가격이 비싸요."],["할인","discount","noun","할인이 있어요."],["영수증","receipt","noun","영수증을 주세요."],["현금","cash","noun","현금으로 계산해요."],["가게","store","noun","가게에 갔어요."],["시장","market","noun","시장에서 샀어요."],["주문","order","noun","주문했어요."],
+["메뉴","menu","noun","메뉴를 봐요."],["음식","food","noun","음식이 맛있어요."],["밥","rice","noun","밥을 먹어요."],["국","soup","noun","국이 뜨거워요."],["반찬","side dish","noun","반찬이 많아요."],["김치","kimchi","noun","김치를 먹어요."],["고기","meat","noun","고기를 구워요."],["생선","fish","noun","생선을 먹어요."],["야채","vegetable","noun","야채를 좋아해요."],["과일","fruit","noun","과일이 달아요."],
+["사과","apple","noun","사과를 먹어요."],["바나나","banana","noun","바나나를 먹어요."],["포도","grape","noun","포도를 사요."],["딸기","strawberry","noun","딸기가 맛있어요."],["수박","watermelon","noun","수박이 달아요."],["오렌지","orange","noun","오렌지를 먹어요."],["음료","drink","noun","음료를 마셔요."],["물","water","noun","물을 마셔요."],["커피","coffee","noun","커피를 마셔요."],["차","tea","noun","차를 마셔요."],
+["우유","milk","noun","우유를 마셔요."],["주스","juice","noun","주스를 마셔요."],["맥주","beer","noun","맥주를 마셔요."],["와인","wine","noun","와인을 마셔요."],["술","alcohol","noun","술을 마셔요."],["그릇","bowl","noun","그릇에 밥을 담아요."],["청소기","vacuum cleaner","noun","청소기를 사용해요."],["쓰레기통","trash can","noun","쓰레기를 버려요."],["욕실","bathroom","noun","욕실이 깨끗해요."],["샴푸","shampoo","noun","샴푸로 머리를 감아요."],
+["머리","hair","noun","머리가 길어요."],["얼굴","face","noun","얼굴이 예뻐요."],["코","nose","noun","코가 작아요."],["입","mouth","noun","입이 아파요."],["귀","ear","noun","귀가 작아요."],["손","hand","noun","손이 깨끗해요."],["팔","arm","noun","팔이 아파요."],["다리","leg","noun","다리가 길어요."],["발","foot","noun","발이 아파요."],["몸","body","noun","몸이 피곤해요."],
+["피","blood","noun","피가 나요."],["심장","heart","noun","심장이 빨리 뛰어요."],["머리카락","hair (strand)","noun","머리카락이 길어요."],["허리","waist","noun","허리가 아파요."],["등","back","noun","등이 아파요."],["건강","health","noun","건강이 중요해요."],["감기","cold (illness)","noun","감기에 걸렸어요."],["열","fever","noun","열이 있어요."],["병","disease","noun","병이 나았어요."],["약","medicine","noun","약을 먹어요."],
+["환자","patient","noun","환자가 누워요."],["치과","dentist","noun","치과에 가요."],["응급실","emergency room","noun","응급실에 갔어요."],["놀람","surprise","noun","놀람이 컸어요."],["부끄러움","shyness","noun","부끄러움을 느껴요."],["감동","impression","noun","감동을 받았어요."],["기대","expectation","noun","기대가 커요."],["후회","regret","noun","후회하지 마요."],["용서","forgiveness","noun","용서를 받아요."],["마음","heart","noun","마음이 따뜻해요."],
+["정","affection","noun","정이 많아요."],["눈물","tear","noun","눈물이 나요."],["웃음","laughter","noun","웃음이 나요."],["소리","sound","noun","소리가 커요."],["노래","song","noun","노래를 불러요."],["춤","dance","noun","춤을 춰요."],["사진","photo","noun","사진을 찍어요."],["영화","movie","noun","영화를 봐요."],["음악","music","noun","음악을 들어요."],["공연","performance","noun","공연을 봤어요."],
+["콘서트","concert","noun","콘서트에 갔어요."],["전시회","exhibition","noun","전시회에 갔어요."],["여행","travel","noun","여행을 가요."],["온도","temperature","noun","온도가 높아요."],["반","half","noun","케이크 반을 먹었어요."],["빨간색","red","noun","빨간색 옷을 입어요."],["파란색","blue","noun","하늘은 파란색이에요."],["노란색","yellow","noun","노란색 꽃이에요."],["초록색","green","noun","초록색 나무예요."],["하얀색","white","noun","하얀색 셔츠예요."],
+["검은색","black","noun","검은색 바지예요."],["회색","gray","noun","회색 구두예요."],["갈색","brown","noun","갈색 머리예요."],["보라색","purple","noun","보라색 가방이에요."],["분홍색","pink","noun","분홍색 꽃이에요."],["주황색","orange","noun","주황색 과일이에요."],["금색","gold","noun","금색 반지예요."],["은색","silver","noun","은색 자동차예요."],["남색","navy","noun","남색 셔츠예요."],["무지개","rainbow","noun","무지개가 보여요."],
+["색","color","noun","색이 예뻐요."],["생일","birthday","noun","오늘은 제 생일이에요."],["결혼","marriage","noun","결혼했어요."],["맞은편","opposite side","noun","은행 맞은편이에요."],["사이","between","noun","학교와 집 사이에 있어요."],["처음","first time","noun","한국은 처음이에요."],["마지막","last","noun","마지막 날이에요."],["이번","this time","noun","이번 주에 가요."],["다음","next","noun","다음 주에 만나요."],["지난","last","noun","지난주에 왔어요."],
+["끝","end","noun","끝났어요."],["기차역","train station","noun","기차역에 가요."],["표","ticket","noun","표를 샀어요."],["여권","passport","noun","여권을 보여 주세요."],["비자","visa","noun","비자가 있어요."],["짐","luggage","noun","짐을 찾았어요."],["체크인","check-in","noun","체크인 했어요."],["체크아웃","check-out","noun","체크아웃 했어요."],["예약","reservation","noun","예약했어요."],["비행기표","plane ticket","noun","비행기표를 샀어요."],
+["출국","departure","noun","출국 수속 중이에요."],["입국","arrival","noun","입국 심사 받아요."],["세관","customs","noun","세관에서 검사받아요."],["면세점","duty-free shop","noun","면세점에서 샀어요."],["지도","map","noun","지도를 봐요."],["처방전","prescription","noun","처방전을 받았어요."],["보험","insurance","noun","여행자 보험이 있어요."],["응급상황","emergency","noun","응급상황이에요."],["도둑","thief","noun","도둑이야!"],["불","fire","noun","불이 나요!"],
+["휴대폰 핸드폰","cell phone","noun","핸드폰을 잃어버렸어요."],["주소","address","noun","주소를 알려주세요."],["전화번호","phone number","noun","전화번호가 뭐예요?"],["이름","name","noun","이름이 뭐예요?"],["성","last name","noun","성은 뭐예요?"],["나이","age","noun","나이가 몇 살이에요?"],["국적","nationality","noun","국적이 뭐예요?"],["직업","job","noun","직업이 뭐예요?"],["부모님","parents","noun","부모님이 계세요."],["아버지","father","noun","아버지예요."],
+["어머니","mother","noun","어머니예요."],["남동생","younger brother","noun","남동생이 있어요."],["여동생","younger sister","noun","여동생이 있어요."],["날짜","date","noun","오늘 날짜가 뭐예요?"],["시계","clock, watch","noun","시계를 봐요."],["하루","one day","noun","하루 종일 일했어요."],["일주일","one week","noun","일주일 동안 여행했어요."],["한 달","one month","noun","한 달 동안 한국에 있었어요."],["일 년","one year","noun","한국에 온 지 일 년 됐어요."],["이번 주","this week","noun","이번 주에 회의가 있어요."],
+["다음 주","next week","noun","다음 주에 출발해요."],["지난주","last week","noun","지난주에 바빴어요."],["이번 달","this month","noun","이번 달에 여행 가요."],["다음 달","next month","noun","다음 달에 이사해요."],["작년","last year","noun","작년에 졸업했어요."],["올해","this year","noun","올해는 건강해요."],["내년","next year","noun","내년에 결혼해요."],["기온","temperature","noun","기온이 높아요."],["채소","vegetable","noun","채소를 많이 먹어요."],["백화점","department store","noun","백화점에서 쇼핑해요."],
+["쇼핑몰","mall","noun","쇼핑몰에 가요."],["소방서","fire station","noun","소방서에 전화했어요."],["역","station","noun","기차역에 있어요."],["정류장","bus stop","noun","정류장에서 기다려요."],["절","temple","noun","절에 갔어요."],["섬","island","noun","제주도는 섬이에요."],["마을","village","noun","작은 마을이에요."],["도로","road","noun","도로가 막혔어요."],["교통","traffic","noun","교통이 복잡해요."],["횡단보도","crosswalk","noun","횡단보도를 건너요."],
+["사거리","intersection","noun","사거리에서 왼쪽으로 가세요."],["요금","fare","noun","요금이 얼마예요?"],["계산서","receipt","noun","계산서 주세요."],["휴대폰","cell phone","noun","휴대폰이 있어요."],["신문","newspaper","noun","신문을 봐요."],["잡지","magazine","noun","잡지를 읽어요."],["드라마","drama","noun","한국 드라마 좋아해요."],["게임","game","noun","게임해요."],["스포츠","sport","noun","스포츠를 좋아해요."],["운동","exercise","noun","운동해요."],
+["산책","walk","noun","산책해요."],["취미","hobby","noun","취미가 뭐예요?"],["요리","cooking","noun","요리해요."],["독서","reading","noun","독서 좋아해요."],["음악 듣기","listening to music","noun","음악 듣기 좋아요."],["영화 보기","watching movies","noun","영화 보기 취미예요."],["운동하기","doing exercise","noun","운동하기 좋아해요."],["여행하기","traveling","noun","여행하기 좋아요."],["사진 찍기","taking photos","noun","사진 찍기 취미예요."],["잠자기","sleeping","noun","잠자기 좋아요."],
+["휴식","rest","noun","휴식이 필요해요."],["일","work","noun","일이 많아요."],["점수","score","noun","점수가 좋아요."],["공책","notebook","noun","공책에 적어요."],["시험지","test paper","noun","시험지를 받았어요."],["교과서","textbook","noun","교과서를 펴요."],["단어","word","noun","새 단어를 배워요."],["문장","sentence","noun","문장을 읽어요."],["발음","pronunciation","noun","발음이 좋아요."],["뜻","meaning","noun","뜻을 몰라요."],
+["문법","grammar","noun","문법을 공부해요."],["변화","change","noun","변화를 시도해요."],["습관","habit","noun","좋은 습관을 만들어요."],["시간 관리","time management","noun","시간 관리를 잘해요."],["우선순위","priority","noun","우선순위를 정해요."],["집중","focus","noun","집중이 필요해요."],["균형","balance","noun","일과 삶의 균형을 맞춰요."],["식습관","eating habits","noun","식습관을 바꿔요."],["수면","sleep","noun","수면을 충분히 해요."],["명상","meditation","noun","명상을 해요."],
+["감사","gratitude","noun","감사 일기를 써요."],["일기","journal","noun","일기를 매일 써요."],["계획표","planner","noun","계획표를 만들어요."],["체크리스트","checklist","noun","체크리스트를 확인해요."],["연락처","contact info","noun","연락처를 저장해요."],["비밀번호","password","noun","비밀번호를 바꿔요."],["설정","settings","noun","설정을 바꿔요."],["알림","notification","noun","알림을 껐어요."],["화면","screen","noun","화면을 캡처해요."],["배터리","battery","noun","배터리가 없어요."],
+["충전기","charger","noun","충전기를 가져왔어요."],["케이블","cable","noun","케이블이 필요해요."],["인터넷","internet","noun","인터넷이 느려요."],["와이파이","Wi-Fi","noun","와이파이에 연결해요."],["데이터","mobile data","noun","데이터가 부족해요."],["속도","speed","noun","속도가 빨라요."],["용량","storage / capacity","noun","용량이 부족해요."],["파일","file","noun","파일을 열어요."],["폴더","folder","noun","폴더에 저장해요."],["바탕화면","desktop","noun","바탕화면에 있어요."],
+["클라우드","cloud","noun","클라우드에 올려요."],["로그인","log in","noun","로그인했어요."],["로그아웃","log out","noun","로그아웃했어요."],["계정","account","noun","계정을 만들어요."],["프로필","profile","noun","프로필을 수정해요."],["비행기 모드","airplane mode","noun","비행기 모드를 켰어요."],["무음 모드","silent mode","noun","무음 모드를 껐어요."],["업무","work task","noun","업무가 많아요."],["마감","deadline","noun","마감이 얼마 안 남았어요."],["일정","schedule","noun","일정을 확인해요."],
+["초대장","invitation","noun","초대장을 보냈어요."],["재택근무","work from home","noun","재택근무를 해요."],["연차","paid day off","noun","연차를 썼어요."],["병가","sick leave","noun","병가를 냈어요."],["지각","tardiness","noun","지각했어요."],["결근","absence (work)","noun","결근했어요."],["성과","performance / result","noun","성과가 좋았어요."],["보너스","bonus","noun","보너스를 받았어요."],["월급","salary","noun","월급을 받았어요."],["세금","tax","noun","세금을 냈어요."],
+["계약서","contract","noun","계약서에 서명했어요."],["도장","seal / stamp","noun","도장을 찍어요."],["인턴","intern","noun","인턴으로 일해요."],["신입","new hire","noun","신입이 들어왔어요."],["경력","career / experience","noun","경력이 많아요."],["피드백","feedback","noun","피드백을 받았어요."],["맥락","context","noun","맥락을 이해해야 해요."],["의도","intention","noun","의도가 중요해요."],["기준","standard","noun","기준을 정했어요."],["조건","condition","noun","조건이 좋아요."],
+["가치","value","noun","가치를 존중해요."],["선택권","option","noun","선택권이 있어요."],["책임감","responsibility","noun","책임감이 강해요."],["신뢰감","trust","noun","신뢰감이 생겼어요."],["부담감","burden","noun","부담감이 커요."],["안정감","stability","noun","안정감이 느껴져요."],["거부감","aversion","noun","거부감이 들어요."],["호감","favorability","noun","호감이 가요."],["불안감","anxiety","noun","불안감이 있어요."],["안도감","relief","noun","안도감이 들었어요."],
+["확신","confidence","noun","확신이 있어요."],["의심","doubt","noun","의심이 생겼어요."],["가능성","possibility","noun","가능성이 커요."],["한계","limit","noun","한계를 느껴요."],["여지","room / margin","noun","여지가 있어요."],["전제","premise","noun","전제가 달라요."],["본질","essence","noun","본질을 봐야 해요."],["표면","surface","noun","표면만 보면 안 돼요."],["균열","crack","noun","관계에 균열이 생겼어요."],["전환점","turning point","noun","전환점이 됐어요."],
+["흐름","flow","noun","흐름이 자연스러워요."],["속도감","pacing","noun","속도감이 좋아요."],["왜곡","distortion","noun","의미 왜곡이 있어요."],["일관성","consistency","noun","일관성이 중요해요."],["불일치","mismatch","noun","불일치가 보여요."],["상호작용","interaction","noun","상호작용이 많아요."],["거리감","distance","noun","심리적 거리감이 있어요."],["밀도","density","noun","내용의 밀도가 높아요."],["완성도","completeness","noun","완성도가 높아요."],["여운","aftertaste","noun","여운이 남아요."],
+["여백","space / margin","noun","여백이 필요해요."],["잔상","afterimage","noun","장면의 잔상이 남아요."],
+["가깝다","close","adjective","집이 학교에 가까워요."],["멀다","far","adjective","회사까지 멀어요."],["좋다","good","adjective","기분이 좋아요."],["나쁘다","bad","adjective","기분이 나빠요."],["크다","big","adjective","방이 커요."],["작다","small","adjective","가방이 작아요."],["많다","many","adjective","사람이 많아요."],["적다","few","adjective","사람이 적어요."],
+["빠르다","fast","adjective","기차가 빨라요."],["느리다","slow","adjective","거북이는 느려요."],["쉽다","easy","adjective","한국어가 쉬워요."],["어렵다","difficult","adjective","문제가 어려워요."],["비싸다","expensive","adjective","이 가방이 비싸요."],["싸다","cheap","adjective","이 옷이 싸요."],["덥다","hot","adjective","오늘은 너무 더워요."],["춥다","cold","adjective","겨울은 추워요."],["뜨겁다","hot (object)","adjective","물이 뜨거워요."],["차갑다","cold (object)","adjective","음료가 차가워요."],
+["아프다","sick","adjective","머리가 아파요."],["건강하다","healthy","adjective","몸이 건강해요."],["피곤하다","tired","adjective","오늘 피곤해요."],["행복하다","happy","adjective","저는 행복해요."],["슬프다","sad","adjective","슬픈 영화를 봤어요."],["무섭다","scary","adjective","공포 영화가 무서워요."],["재미있다","fun","adjective","이 책이 재미있어요."],["재미없다","boring","adjective","그 영화는 재미없어요."],["예쁘다","pretty","adjective","꽃이 예뻐요."],["잘생기다","handsome","adjective","그 남자가 잘생겼어요."],
+["귀엽다","cute","adjective","강아지가 귀여워요."],["똑똑하다","smart","adjective","그 학생은 똑똑해요."],["친절하다","kind","adjective","친절한 사람이에요."],["바쁘다","busy","adjective","오늘 바빠요."],["한가하다","free (not busy)","adjective","주말에는 한가해요."],["중요하다","important","adjective","시간이 중요해요."],["가능하다","possible","adjective","그건 가능해요."],["불가능하다","impossible","adjective","그건 불가능해요."],["편하다","comfortable","adjective","의자가 편해요."],["불편하다","uncomfortable","adjective","이 신발은 불편해요."],
+["깨끗하다","clean","adjective","방이 깨끗해요."],["더럽다","dirty","adjective","손이 더러워요."],["시끄럽다","noisy","adjective","거리가 시끄러워요."],["조용하다","quiet","adjective","도서관은 조용해요."],["새롭다","new","adjective","새로운 가방이에요."],["오래되다","old (thing)","adjective","오래된 책이에요."],["젊다","young","adjective","그 사람은 젊어요."],["늙다","old (person)","adjective","할아버지는 늙었어요."],["맛있다","delicious","adjective","음식이 맛있어요."],["맛없다","not tasty","adjective","이건 맛없어요."],
+["따뜻하다","warm","adjective","날씨가 따뜻해요."],["시원하다","cool","adjective","바람이 시원해요."],["밝다","bright","adjective","방이 밝아요."],["어둡다","dark","adjective","밤이 어두워요."],["무겁다","heavy","adjective","가방이 무거워요."],["가볍다","light","adjective","옷이 가벼워요."],["길다","long","adjective","머리가 길어요."],["짧다","short","adjective","치마가 짧아요."],["넓다","wide","adjective","방이 넓어요."],["좁다","narrow","adjective","길이 좁아요."],
+["두껍다","thick","adjective","책이 두꺼워요."],["얇다","thin","adjective","옷이 얇아요."],["강하다","strong","adjective","바람이 강해요."],["약하다","weak","adjective","몸이 약해요."],["깊다","deep","adjective","강이 깊어요."],["얕다","shallow","adjective","물이 얕아요."],["부드럽다","soft","adjective","이불이 부드러워요."],["딱딱하다","hard","adjective","의자가 딱딱해요."],["시다","sour","adjective","레몬이 셔요."],["짜다","salty","adjective","음식이 짜요."],
+["달다","sweet","adjective","사탕이 달아요."],["맵다","spicy","adjective","김치가 매워요."],["건조하다","dry","adjective","날씨가 건조해요."],["촉촉하다","moist","adjective","공기가 촉촉해요."],["이상하다","strange","adjective","냄새가 이상해요."],["비슷하다","similar","adjective","이 두 개가 비슷해요."],["다르다","different","adjective","우리 생각이 달라요."],["같다","same","adjective","생각이 같아요."],["고맙다","thankful","adjective","정말 고마워요."],["감사하다","thankful","adjective","도와줘서 감사해요."],
+["죄송하다","sorry (formal)","adjective","늦어서 죄송해요."],["미안하다","sorry","adjective","정말 미안해요."],["괜찮다","it's okay","adjective","괜찮아요."],["착하다","kind","adjective","그 사람은 착해요."],["정직하다","honest","adjective","정직한 사람이에요."],["게으르다","lazy","adjective","게으르면 안 돼요."],["성실하다","diligent","adjective","그 학생은 성실해요."],["용감하다","brave","adjective","용감한 행동이에요."],["소심하다","timid","adjective","너무 소심해요."],["긍정적이다","positive","adjective","긍정적으로 생각해요."],
+["부정적이다","negative","adjective","부정적으로 말하지 마요."],["냉정하다","cold-hearted","adjective","너무 냉정해요."],["예의 바르다","polite","adjective","예의 바른 학생이에요."],["무례하다","rude","adjective","무례한 행동이에요."],["활발하다","active","adjective","그 아이는 활발해요."],["외향적이다","extroverted","adjective","그는 외향적이에요."],["내향적이다","introverted","adjective","그녀는 내향적이에요."],["진지하다","serious","adjective","그는 진지해요."],["장난스럽다","playful","adjective","아이들이 장난스러워요."],["부끄럽다","shy","adjective","조금 부끄러워요."],
+["자랑스럽다","proud","adjective","너무 자랑스러워요."],["외롭다","lonely","adjective","혼자라서 외로워요."],["졸리다","sleepy","adjective","지금 졸려요."],["지루하다","boring","adjective","지루한 수업이에요."],["흥미롭다","interesting","adjective","흥미로운 이야기예요."],["기쁘다","glad","adjective","너를 만나서 기뻐요."],["짜증나다","annoyed","adjective","조금 짜증나요."],["신나다","excited","adjective","오늘 신나요!"],["우울하다","depressed","adjective","조금 우울해요."],["배고프다","hungry","adjective","배가 고파요."],
+["배부르다","full","adjective","배가 불러요."],["목마르다","thirsty","adjective","물 좀 주세요."],["진하다","dark (color)","adjective","색이 진해요."],["연하다","light (color)","adjective","색이 연해요."],["멋있다","cool","adjective","그 사람이 멋있어요."],["아름답다","beautiful","adjective","경치가 아름다워요."],["맞다","right","adjective","그게 맞아요."],["틀리다","wrong","adjective","그건 틀렸어요."],["정확하다","correct","adjective","답이 정확해요."],["높다","high","adjective","산이 높아요."],
+["낮다","low","adjective","의자가 낮아요."],["위험하다","dangerous","adjective","그건 위험해요."],["안전하다","safe","adjective","여기는 안전해요."],["편리하다","convenient","adjective","지하철이 편리해요."],["유명하다","famous","adjective","그 배우는 유명해요."],["심심하다","bored","adjective","지금 심심해요."],["화나다","angry","adjective","화났어요."],["어떤","which","adjective","어떤 색이에요?"],["어느","which one","adjective","어느 나라예요?"],["이","this","adjective","이 책이 좋아요."],
+["그","that","adjective","그 사람은 누구예요?"],["저","that (far)","adjective","저 건물이 커요."],["감각적","sensory","adjective","감각적인 표현이에요."],["직관적","intuitive","adjective","직관적으로 이해돼요."],["본능적","instinctive","adjective","본능적인 반응이에요."],
+["괜찮아요","it's okay","Expression","괜찮아요, 신경 쓰지 마세요."],["맞아요","that's right","Expression","네, 맞아요."],["틀려요","that's wrong","Expression","아니요, 틀려요."],["정말요","really?","Expression","정말요? 믿을 수 없어요!"],["진짜요","really?","Expression","진짜요? 대단하네요!"],["그렇죠","right?","Expression","그렇죠, 저도 그렇게 생각해요."],["그래요","okay","Expression","그래요, 그렇게 해요."],["그럴 수 있어요","it happens","Expression","괜찮아요, 그럴 수 있어요."],["좋아요","it's good","Expression","좋아요, 이거 마음에 들어요."],["나빠요","it's bad","Expression","그건 좀 나빠요."],
+["좋네요","that's nice","Expression","좋네요! 잘 됐어요."],["대단해요","amazing","Expression","정말 대단해요!"],["멋있어요","cool","Expression","와, 멋있어요!"],["예뻐요","pretty","Expression","정말 예뻐요."],["귀여워요","cute","Expression","너무 귀여워요!"],["재미있어요","fun","Expression","그거 정말 재미있어요."],["지루해요","boring","Expression","조금 지루해요."],["좋아해요","like","Expression","저는 커피를 좋아해요."],["싫어해요","dislike","Expression","저는 매운 음식을 싫어해요."],["사랑해요","I love you","Expression","사랑해요."],
+["보고 싶어요","I miss you","Expression","보고 싶어요."],["그리워요","I miss (nostalgic)","Expression","고향이 그리워요."],["고마워요","thank you","Expression","정말 고마워요."],["감사해요","thank you","Expression","도와줘서 감사해요."],["감사합니다","thank you (formal)","Expression","정말 감사합니다."],["천만에요","you're welcome","Expression","천만에요."],["죄송해요","I'm sorry (formal)","Expression","늦어서 죄송해요."],["미안해요","I'm sorry","Expression","정말 미안해요."],["괜찮습니다","it's okay (formal)","Expression","괜찮습니다."],["수고했어요","good job","Expression","오늘 수고했어요!"],
+["잘했어요","well done","Expression","정말 잘했어요!"],["축하해요","congratulations","Expression","생일 축하해요!"],["행운을 빌어요","good luck","Expression","시험 잘 봐요, 행운을 빌어요!"],["힘내요","cheer up","Expression","괜찮아요, 힘내요!"],["걱정하지 마요","don't worry","Expression","괜찮아요, 걱정하지 마요."],["조심하세요","be careful","Expression","길 건널 때 조심하세요."],["들어가세요","go ahead","Expression","먼저 들어가세요."],["어서 오세요","welcome","Expression","어서 오세요!"],["잘 다녀오세요","have a good trip","Expression","잘 다녀오세요."],["다녀왔어요","I'm back","Expression","다녀왔어요."],
+["잘 지냈어요","long time no see","Expression","잘 지냈어요?"],["오랜만이에요","long time no see","Expression","정말 오랜만이에요!"],["처음 뵙겠습니다","nice to meet you","Expression","처음 뵙겠습니다."],["반가워요","nice to meet you","Expression","처음 뵈어서 반가워요."],["안녕하세요","hello","Expression","안녕하세요?"],["안녕히 가세요","goodbye (to leaving)","Expression","안녕히 가세요."],["안녕히 계세요","goodbye (to staying)","Expression","안녕히 계세요."],["잘 가요","bye (friendly)","Expression","잘 가요!"],["잘 있어요","take care","Expression","잘 있어요!"],["할 수 있어요","can do","Expression","저는 수영할 수 있어요."],
+["못 해요","can't do","Expression","저는 운전 못 해요."],["됐어요","it's fine","Expression","됐어요, 괜찮아요."],["알겠어요","I got it","Expression","네, 알겠어요."],["모르겠어요","I don't know","Expression","모르겠어요."],["이해했어요","I understand","Expression","이해했어요."],["잘 몰라요","I'm not sure","Expression","잘 몰라요."],["기억이 안 나요","I don't remember","Expression","기억이 안 나요."],["기다려 주세요","please wait","Expression","잠깐만 기다려 주세요."],["잠시만요","just a moment","Expression","잠시만요!"],["잠깐만요","wait a second","Expression","잠깐만요."],
+["조금만 주세요","just a little","Expression","조금만 주세요."],["다 주세요","all of it","Expression","다 주세요."],["도와주세요","please help me","Expression","도와주세요!"],["앉으세요","please sit","Expression","여기 앉으세요."],["보세요","please look","Expression","이거 보세요."],["들으세요","please listen","Expression","잘 들으세요."],["기다리세요","please wait","Expression","조금만 기다리세요."],["말하세요","please speak","Expression","천천히 말하세요."],["읽으세요","please read","Expression","이 문장을 읽으세요."],["걱정하지 마세요","don't worry","Expression","괜찮아요, 걱정하지 마세요."],
+["하지 마세요","don't do that","Expression","그렇게 하지 마세요."],["들어오세요","come in","Expression","들어오세요."],["나가세요","please go out","Expression","잠시 나가세요."],["앉아도 돼요?","may I sit?","Expression","여기 앉아도 돼요?"],["가도 돼요?","may I go?","Expression","지금 가도 돼요?"],["봐도 돼요?","may I see?","Expression","사진 봐도 돼요?"],["해도 돼요?","may I do it?","Expression","지금 해도 돼요?"],["먹어도 돼요?","may I eat?","Expression","이거 먹어도 돼요?"],["사진 찍어도 돼요?","may I take a photo?","Expression","사진 찍어도 돼요?"],["안 돼요","no, you can't","Expression","그건 안 돼요."],
+["돼요","it's okay","Expression","네, 돼요."],["문제 없어요","no problem","Expression","문제 없어요."],["싫어요","I don't like it","Expression","아니요, 싫어요."],["가능해요","it's possible","Expression","그건 가능해요."],["불가능해요","it's impossible","Expression","그건 불가능해요."],["이거 뭐예요?","what is this?","Expression","이거 뭐예요?"],["그거 뭐예요?","what's that?","Expression","그거 뭐예요?"],["저거 뭐예요?","what's that over there?","Expression","저거 뭐예요?"],["어디예요?","where is it?","Expression","화장실이 어디예요?"],["이거 얼마예요?","how much is this?","Expression","이거 얼마예요?"],
+["몇 시예요?","what time is it?","Expression","지금 몇 시예요?"],["며칠이에요?","what date is it?","Expression","오늘이 며칠이에요?"],["누구예요?","who is it?","Expression","그분이 누구예요?"],["어떤 거예요?","which one?","Expression","어떤 거예요?"],["왜요?","why?","Expression","왜요?"],["어떻게 해요?","how do you do it?","Expression","이거 어떻게 해요?"],["무슨 뜻이에요?","what does it mean?","Expression","그게 무슨 뜻이에요?"],["어디 가요?","where are you going?","Expression","어디 가요?"],["뭐 해요?","what are you doing?","Expression","지금 뭐 해요?"],["누구랑 가요?","with whom?","Expression","친구랑 가요."],
+["언제 가요?","when are you going?","Expression","내일 가요."],["몇 시에 가요?","at what time?","Expression","세 시에 가요."],["얼마예요?","how much is it?","Expression","얼마예요?"],["어디에 있어요?","where is it located?","Expression","학교는 어디에 있어요?"],["여기 있어요","it's here","Expression","네, 여기 있어요."],["저기 있어요","it's over there","Expression","저기 있어요."],["없어요","it's not there","Expression","없어요."],["있어요","it's there","Expression","있어요."],["천천히 말해 주세요","please speak slowly","Expression","천천히 말해 주세요."],["다시 말해 주세요","please say again","Expression","다시 말해 주세요."],
+["한국어로 뭐예요?","what is it in Korean?","Expression","'apple'은 한국어로 뭐예요?"],["영어로 뭐예요?","what is it in English?","Expression","'사랑'은 영어로 뭐예요?"],["이거 알아요?","do you know this?","Expression","이거 알아요?"],["몰라요","I don't know","Expression","몰라요."],["알아요","I know","Expression","알아요."],["기억해요","I remember","Expression","기억해요."],["잊었어요","I forgot","Expression","잊었어요."],["이해해요","I understand","Expression","이해해요."],["잘 모르겠어요","I'm not sure","Expression","잘 모르겠어요."],["죄송합니다","I'm sorry (formal)","Expression","죄송합니다."],
+["정말요?","really?","Expression","정말요?"],["진짜요?","really?","Expression","진짜요?"],["그렇군요","I see","Expression","그렇군요!"],["그렇네요","that's true","Expression","그렇네요."],["그럼요","of course","Expression","그럼요!"],["물론이에요","of course","Expression","물론이에요."],["당연하죠","of course","Expression","당연하죠!"],["아마도","maybe","Expression","아마도 그럴 거예요."],["글쎄요","well, I'm not sure","Expression","글쎄요."],["정말이에요?","is it true?","Expression","정말이에요?"],
+["대박","awesome","Expression","대박이에요!"],["헐","no way","Expression","헐, 진짜요?"],["아이구","oh my","Expression","아이구, 힘들었겠어요."],["아이고","oh dear","Expression","아이고, 괜찮아요?"],["어머","oh my gosh","Expression","어머! 예쁘다."],["우와","wow","Expression","우와, 진짜 멋있어요!"],["와우","wow (English style)","Expression","와우, 대단해요!"],["실례합니다","excuse me (formal)","Expression","실례합니다."],["경찰 불러요","call the police","Expression","경찰 불러요!"],["불이 나요","fire!","Expression","불이 나요!"],
+["여기요","excuse me (waiter)","Expression","여기요!"],["저기요","excuse me","Expression","저기요!"],["이거 주세요","this one please","Expression","이거 주세요."],["그거 주세요","that one please","Expression","그거 주세요."],["저거 주세요","that one (far) please","Expression","저거 주세요."],["더 주세요","more please","Expression","물 좀 더 주세요."],["계산서 주세요","check please","Expression","계산서 주세요."],["카드 돼요?","do you take cards?","Expression","카드 돼요?"],["현금만 돼요?","cash only?","Expression","현금만 돼요?"],["포장해 주세요","to-go please","Expression","포장해 주세요."],
+["매워요?","is it spicy?","Expression","이거 매워요?"],["달아요?","is it sweet?","Expression","이거 달아요?"],["짜요?","is it salty?","Expression","좀 짜요?"],["괜찮아요?","is it okay?","Expression","괜찮아요?"],["좋아요?","is it good?","Expression","좋아요?"],["맛있어요","it's delicious","Expression","정말 맛있어요."],["맛없어요","it's not tasty","Expression","맛없어요."],["배고파요","I'm hungry","Expression","배고파요."],["배불러요","I'm full","Expression","배불러요."],["목말라요","I'm thirsty","Expression","목말라요."],
+["피곤해요","I'm tired","Expression","피곤해요."],["졸려요","I'm sleepy","Expression","졸려요."],["아파요","I'm sick","Expression","머리가 아파요."],["기분이 좋아요","I feel good","Expression","기분이 좋아요."],["기분이 나빠요","I feel bad","Expression","기분이 나빠요."],["화났어요","I'm angry","Expression","화났어요."],["슬퍼요","I'm sad","Expression","슬퍼요."],["외로워요","I'm lonely","Expression","외로워요."],["무서워요","I'm scared","Expression","무서워요."],["놀랐어요","I'm surprised","Expression","놀랐어요."],
+["신나요","I'm excited","Expression","오늘 신나요!"],["행복해요","I'm happy","Expression","정말 행복해요."],["재미없어요","it's boring","Expression","그 책은 재미없어요."],["대박이에요","that's awesome","Expression","대박이에요!"],["최고예요","it's the best","Expression","이거 최고예요!"],["별로예요","not really","Expression","별로예요."],["그저 그래요","so-so","Expression","그저 그래요."],["틀렸어요","you're wrong","Expression","틀렸어요."],["정답이에요","that's correct","Expression","정답이에요!"],["이해 못 했어요","I didn't understand","Expression","이해 못 했어요."],
+["뭐라고요?","sorry, what?","Expression","뭐라고요?"],["다시요","again please","Expression","다시요."],["내일 봐요","see you tomorrow","Expression","내일 봐요."],["또 봐요","see you again","Expression","또 봐요."],["나중에 봐요","see you later","Expression","나중에 봐요."],["비싸요","it's expensive","Expression","조금 비싸요."],["싸요","it's cheap","Expression","싸요."],["주세요","please give","Expression","이거 주세요."],["필요 없어요","don't need it","Expression","필요 없어요."],["찾아요","I'm looking for","Expression","식당을 찾아요."],
+["길을 잃었어요","I'm lost","Expression","길을 잃었어요."],["이쪽","this way","Expression","이쪽이에요."],["저쪽","that way","Expression","저쪽이에요."],["직진","go straight","Expression","직진하세요."],["돌아가세요","go back","Expression","돌아가세요."],["가까워요","it's close","Expression","가까워요."],["멀어요","it's far","Expression","멀어요."],["위에 있어요","it's above","Expression","위에 있어요."],["아래에 있어요","it's below","Expression","아래에 있어요."],["안에 있어요","it's inside","Expression","안에 있어요."],
+["밖에 있어요","it's outside","Expression","밖에 있어요."],["옆에 있어요","it's beside","Expression","옆에 있어요."],["근처에 있어요","it's nearby","Expression","근처에 있어요."],["화장실 어디예요?","where's the bathroom?","Expression","화장실이 어디예요?"],["지하철역 어디예요?","where's the subway?","Expression","지하철역이 어디예요?"],["버스 정류장 어디예요?","where's the bus stop?","Expression","버스 정류장이 어디예요?"],["호텔 어디예요?","where's the hotel?","Expression","호텔이 어디예요?"],["공항 어디예요?","where's the airport?","Expression","공항이 어디예요?"],["가까운 편의점","nearby convenience store","Expression","가까운 편의점 어디예요?"],["먹고 갈게요","I'll eat here","Expression","먹고 갈게요."],
+["맵지 않아요","not spicy","Expression","맵지 않아요."],["달아요","it's sweet","Expression","달아요."],["짜요","it's salty","Expression","짜요."],["시어요","it's sour","Expression","시어요."],["쓰어요","it's bitter","Expression","쓰어요."],["뜨거워요","it's hot","Expression","뜨거워요."],["차가워요","it's cold","Expression","차가워요."],["따뜻해요","it's warm","Expression","따뜻해요."],["시원해요","it's cool","Expression","시원해요."],["날씨가 좋아요","it's nice weather","Expression","오늘 날씨가 좋아요."],
+["비가 와요","it's raining","Expression","비가 와요."],["눈이 와요","it's snowing","Expression","눈이 와요."],["바람이 불어요","it's windy","Expression","바람이 불어요."],["덥어요","it's hot","Expression","오늘 덥어요."],["추워요","it's cold","Expression","겨울은 추워요."],["흐려요","it's cloudy","Expression","하늘이 흐려요."],["맑아요","it's clear","Expression","날씨가 맑아요."],["습해요","it's humid","Expression","오늘은 습해요."],["건조해요","it's dry","Expression","공기가 건조해요."],["좋은 하루 보내세요","have a nice day","Expression","좋은 하루 보내세요."],
+["잘 자요","good night","Expression","잘 자요."],["잘 먹었습니다","I've eaten well","Expression","잘 먹었습니다."],["잘 먹을게요","I'll enjoy it","Expression","잘 먹을게요."],["수고하세요","take care at work","Expression","수고하세요."],["수고하셨습니다","thank you for your work","Expression","수고하셨습니다."],["잘 부탁드립니다","please take care of me","Expression","잘 부탁드립니다."],["네","yes","Expression","네."],["아니요","no","Expression","아니요."],["응","yeah (casual)","Expression","응."],["아니","no (casual)","Expression","아니."],
+["출발해요","let's go","Expression","이제 출발해요."],["도착했어요","arrived","Expression","도착했어요."],["길을 묻다","ask the way","Expression","길을 물어요."],["머리 아파요","headache","Expression","머리가 아파요."],["열이 나요","have a fever","Expression","열이 나요."],["기침해요","cough","Expression","기침해요."],["콧물이 나요","runny nose","Expression","콧물이 나요."],["감기예요","cold","Expression","감기 걸렸어요."],["배 아파요","stomachache","Expression","배 아파요."],["토해요","throw up","Expression","토했어요."],
+["다쳤어요","injured","Expression","손을 다쳤어요."],["피가 나요","bleeding","Expression","피가 나요."],["병원에 가요","go to hospital","Expression","병원에 가요."],["약 주세요","give me medicine","Expression","약 주세요."],["잃어버렸어요","I lost it","Expression","가방을 잃어버렸어요."],["찾았어요","found it","Expression","찾았어요!"],["친절해요","kind","Expression","친절해요."],["성실해요","sincere","Expression","그는 성실해요."],["게을러요","lazy","Expression","조금 게을러요."],["똑똑해요","smart","Expression","그 학생은 똑똑해요."],
+["바보예요","foolish","Expression","바보예요."],["조용해요","quiet","Expression","그 사람은 조용해요."],["시끄러워요","noisy","Expression","시끄러워요."],["활발해요","active","Expression","활발해요."],["수줍어요","shy","Expression","조금 수줍어요."],["용감해요","brave","Expression","용감해요."],["겁이 많아요","timid","Expression","겁이 많아요."],["기뻐요","glad","Expression","기뻐요."],["부러워요","envious","Expression","부러워요."],["자랑스러워요","proud","Expression","자랑스러워요."],
+["지쳤어요","exhausted","Expression","지쳤어요."],["심심해요","bored","Expression","심심해요."],["흥미로워요","interesting","Expression","흥미로워요."],["무관심해요","indifferent","Expression","무관심해요."],["좋은 아침이에요","good morning","Expression","좋은 아침이에요."],["잘 지내요","take care","Expression","잘 지내요."],["행복하세요","be happy","Expression","행복하세요."],["건강하세요","be healthy","Expression","건강하세요."],["더워요","it's hot","Expression","여름은 더워요."],["포기하지 마세요","don't give up","Expression","포기하지 마세요."],
+["하나","one","numeral","사과 하나 주세요."],["둘","two","numeral","커피 두 잔 주세요."],["셋","three","numeral","학생이 세 명 있어요."],["넷","four","numeral","사람이 네 명이에요."],["다섯","five","numeral","책이 다섯 권 있어요."],["여섯","six","numeral","여섯 시에 만나요."],["일곱","seven","numeral","일곱 시에 시작해요."],["여덟","eight","numeral","여덟 명이 있어요."],["아홉","nine","numeral","아홉 개를 샀어요."],["스물","twenty","numeral","스무 살이에요."],
+["서른","thirty","numeral","서른 살이에요."],["마흔","forty","numeral","마흔 살이에요."],["쉰","fifty","numeral","쉰 명이 모였어요."],["예순","sixty","numeral","예순 살이에요."],["일흔","seventy","numeral","일흔 명이에요."],["여든","eighty","numeral","여든 살이에요."],["아흔","ninety","numeral","아흔 살이에요."],["백","hundred","numeral","백 명이에요."],["천","thousand","numeral","천 원이에요."],["만","ten thousand","numeral","만 원이에요."],
+["억","hundred million","numeral","십억이에요."],["몇","how many","numeral","몇 명이에요?"],
+["언제","when","Adverb","언제 가요?"],["항상","always","Adverb","항상 웃어요."],["자주","often","Adverb","자주 만나요."],["가끔","sometimes","Adverb","가끔 쉬어요."],["멀리","far","Adverb","멀리 보여요."],["모두","all","Adverb","모두 왔어요."],["많이","a lot","Adverb","많이 먹었어요."],["조금","a little","Adverb","조금 주세요."],
+["더","more","Adverb","더 주세요."],["덜","less","Adverb","덜 먹어요."],["같이","together","Adverb","같이 가요."],["혼자","alone","Adverb","혼자 살아요."],["먼저","first","Adverb","먼저 가요."],["절대","never","Adverb","절대 안 해요."],["일찍","early","Adverb","일찍 일어나요."],["늦게","late","Adverb","늦게 잤어요."],["거의","almost","Adverb","거의 다 왔어요."],["전혀","never","Adverb","전혀 몰라요."],
+["이제","now","Adverb","이제 집에 가요."],["곧","soon","Adverb","곧 비가 올 거예요."],["벌써","already","Adverb","벌써 끝났어요."],["아직","not yet","Adverb","아직 안 했어요."],["다시","again","Adverb","다시 해요."],["또","again","Adverb","또 만나요."],["빨리","quickly","Adverb","빨리 가요."],["천천히","slowly","Adverb","천천히 말해요."],["정말","really","Adverb","정말 예뻐요."],["아주","very","Adverb","아주 좋아요."],
+["매우","very","Adverb","매우 바빠요."],["너무","too much","Adverb","너무 많아요."],["약간","slightly","Adverb","약간 비싸요."],["꽤","quite","Adverb","꽤 재미있어요."],["그래서","so","Adverb","그래서 늦었어요."],["그러면","then","Adverb","그러면 시작해요."],["하지만","but","Adverb","좋지만 비싸요."],["그리고","and","Adverb","책도 사고 노트도 샀어요."],["또는","or","Adverb","커피 또는 차를 마셔요."],["왜","why","Adverb","왜 그래요?"],
+["어떻게","how","Adverb","어떻게 가요?"],["어디","where","Adverb","어디 가요?"],["얼마","how much","Adverb","이거 얼마예요?"],["가까이","close","Adverb","가까이 와요."],["앞으로","forward","Adverb","앞으로 가요."],["뒤로","backward","Adverb","뒤로 가요."],["처음에","at first","Adverb","처음에 만났어요."],["매일","every day","Adverb","매일 운동해요."],["매주","every week","Adverb","매주 수업해요."],["매달","every month","Adverb","매달 여행해요."],
+["매년","every year","Adverb","매년 가요."],["언제나","always","Adverb","언제나 고마워요."],["한번","once","Adverb","한번 해보세요."],["두번","twice","Adverb","두번 만났어요."],["세번","three times","Adverb","세번 갔어요."],["계속","continuously","Adverb","계속 공부해요."],["갑자기","suddenly","Adverb","갑자기 비가 왔어요."],["열심히","diligently","Adverb","열심히 공부해요."],
+["좋아하다","like","Verb","음악을 좋아해요."],["싫어하다","dislike","Verb","야채를 싫어해요."],["사랑하다","love","Verb","가족을 사랑해요."],["미워하다","hate","Verb","그 사람을 미워하지 마요."],["웃다","laugh","Verb","친구랑 웃어요."],["울다","cry","Verb","아기가 울어요."],["공부하다","study","Verb","한국어를 공부해요."],["일하다","work","Verb","회사에서 일해요."],["운동하다","exercise","Verb","매일 운동해요."],["청소하다","clean","Verb","집을 청소해요."],
+["요리하다","cook","Verb","저녁을 요리해요."],["씻다","wash","Verb","손을 씻어요."],["입다","wear","Verb","옷을 입어요."],["벗다","take off","Verb","신발을 벗어요."],["열다","open","Verb","문을 열어요."],["닫다","close","Verb","창문을 닫아요."],["켜다","turn on","Verb","불을 켜요."],["끄다","turn off","Verb","불을 꺼요."],["있다","exist, have","Verb","고양이가 있어요."],["없다","not exist, not have","Verb","시간이 없어요."],
+["만나다","meet","Verb","친구를 만나요."],["보다","see","Verb","영화를 봐요."],["듣다","listen","Verb","음악을 들어요."],["말하다","speak","Verb","한국어로 말해요."],["읽다","read","Verb","책을 읽어요."],["쓰다","write","Verb","편지를 써요."],["사다","buy","Verb","옷을 샀어요."],["팔다","sell","Verb","과일을 팔아요."],["보내다","send","Verb","편지를 보내요."],["받다","receive","Verb","선물을 받았어요."],
+["만들다","make","Verb","케이크를 만들어요."],["준비하다","prepare","Verb","점심을 준비해요."],["사용하다","use","Verb","핸드폰을 사용해요."],["필요하다","need","Verb","돈이 필요해요."],["원하다","want","Verb","새 옷을 원해요."],["이해하다","understand","Verb","이해했어요."],["도와주다","help","Verb","친구를 도와줘요."],["생각하다","think","Verb","좋은 생각이에요."],["기억하다","remember","Verb","이름을 기억해요."],["잊다","forget","Verb","비밀번호를 잊었어요."],
+["기다리다","wait","Verb","버스를 기다려요."],["시작하다","start","Verb","수업이 시작해요."],["끝나다","end","Verb","회의가 끝났어요."],["놀다","play","Verb","친구랑 놀아요."],["쉬다","rest","Verb","집에서 쉬어요."],["걷다","walk","Verb","천천히 걸어요."],["달리다","run","Verb","운동장에서 달려요."],["타다","ride","Verb","자전거를 타요."],["운전하다","drive","Verb","차를 운전해요."],["배우다","learn","Verb","한국어를 배워요."],
+["가르치다","teach","Verb","학생을 가르쳐요."],["연습하다","practice","Verb","노래를 연습해요."],["일어나다","get up","Verb","아침에 일어나요."],["앉다","sit","Verb","의자에 앉아요."],["서다","stand","Verb","줄에 서요."],["열심히 하다","work hard","Verb","열심히 일해요."],["도착하다","arrive","Verb","학교에 도착했어요."],["출발하다","depart","Verb","버스가 출발해요."],["사라지다","disappear","Verb","고양이가 사라졌어요."],["나타나다","appear","Verb","친구가 나타났어요."],
+["고치다","fix","Verb","휴대폰을 고쳐요."],["바꾸다","change","Verb","옷을 바꿨어요."],["결정하다","decide","Verb","여행을 결정했어요."],["선택하다","choose","Verb","메뉴를 선택해요."],["찾다","find","Verb","길을 찾아요."],["잃다","lose","Verb","지갑을 잃었어요."],["연락하다","contact","Verb","친구에게 연락했어요."],["전화하다","call","Verb","엄마에게 전화해요."],["문자하다","text","Verb","메시지를 보냈어요."],["걱정하다","worry","Verb","친구를 걱정해요."],
+["믿다","believe","Verb","자신을 믿어요."],["의심하다","doubt","Verb","그 말을 의심해요."],["설명하다","explain","Verb","선생님이 설명해요."],["이야기하다","talk","Verb","친구랑 이야기해요."],["대화하다","converse","Verb","한국어로 대화해요."],["꿈꾸다","dream","Verb","좋은 꿈을 꿨어요."],["태어나다","be born","Verb","아기가 태어났어요."],["살다","live","Verb","서울에 살아요."],["죽다","die","Verb","꽃이 죽었어요."],["조심하다","be careful","Verb","길을 조심해요."],
+["기뻐하다","be glad","Verb","친구를 만나서 기뻐요."],["놀라다","be surprised","Verb","소리에 놀랐어요."],["화내다","get angry","Verb","화를 내지 마요."],["기대하다","expect","Verb","좋은 일을 기대해요."],["도망가다","run away","Verb","고양이가 도망갔어요."],["하다","do","Verb","숙제를 해요."],["되다","become","Verb","선생님이 되었어요."],["뛰다","run","Verb","운동장에서 뛰어요."],["자다","sleep","Verb","밤에 자요."],["존경하다","respect","Verb","부모님을 존경해요."],
+["동의하다","agree","Verb","그 의견에 동의해요."],["반대하다","disagree","Verb","나는 반대해요."],["감동하다","be touched","Verb","그 말을 듣고 감동했어요."],["가다","go","Verb","학교에 가요."],["오다","come","Verb","친구가 와요."],["낫다","get better","Verb","이제 다 나았어요."],["나았다","recovered","Verb","감기가 나았어요."],["내리다","get off","Verb","다음 정류장에서 내려요."],["모르다","not know","Verb","모르겠어요."],["알다","know","Verb","저도 알아요."],
+["묻다","ask","Verb","질문을 물어요."],["대답하다","answer","Verb","질문에 대답해요."],["올라가다","go up","Verb","계단을 올라가요."],["내려가다","go down","Verb","아래로 내려가요."],["들어가다","go in","Verb","방에 들어가요."],["나오다","come out","Verb","밖으로 나와요."],["나가다","go out","Verb","문 밖으로 나가요."],["들어오다","come in","Verb","안으로 들어와요."],["올리다","raise","Verb","손을 올려요."],["밀다","push","Verb","문을 밀어요."],
+["당기다","pull","Verb","문을 당겨요."],["잡다","catch","Verb","공을 잡아요."],["던지다","throw","Verb","공을 던져요."],["만지다","touch","Verb","꽃을 만지지 마요."],["도전하다","challenge","Verb","새 일을 도전해요."],["성공하다","succeed","Verb","시험에 성공했어요."],["실패하다","fail","Verb","시험에 실패했어요."],["계획하다","plan","Verb","내일을 계획해요."],["가지다","have","Verb","시간이 있어요."],["가져오다","bring","Verb","책을 가져왔어요."],
+["가져가다","take","Verb","이걸 가져가세요."],["들다","hold","Verb","가방을 들어요."],["놓다","put down","Verb","책을 책상 위에 놓아요."],["넣다","put in","Verb","가방에 넣어요."],["돌아가다","go back","Verb","집에 돌아가요."],["돌아오다","come back","Verb","회사에 돌아왔어요."],["주다","give","Verb","선물을 줘요."],["빌리다","borrow","Verb","책을 빌렸어요."],["돌려주다","return","Verb","책을 돌려줬어요."],["헤어지다","part","Verb","친구와 헤어졌어요."],
+["먹다","eat","Verb","밥을 먹어요."],["마시다","drink","Verb","물을 마셔요."],["축하하다","congratulate","Verb","생일을 축하해요."],["결혼하다","get married","Verb","결혼했어요."],["이혼하다","divorce","Verb","이혼했어요."],["슬퍼하다","be sad","Verb","슬퍼했어요."],["후회하다","regret","Verb","후회하지 않아요."],["용서하다","forgive","Verb","용서했어요."],["지키다","keep","Verb","약속을 지켜요."],["늦다","be late","Verb","수업에 늦었어요."],
+["예약하다","reserve","Verb","호텔을 예약했어요."],["주차하다","park","Verb","주차했어요."],["환승하다","transfer","Verb","2호선으로 환승해요."],["계산하다","pay","Verb","계산했어요."],["숙제하다","do homework","Verb","숙제해요."],["외우다","memorize","Verb","단어를 외워요."],["졸업하다","graduate","Verb","대학을 졸업했어요."],["입학하다","enter school","Verb","학교에 입학했어요."],["출석하다","attend","Verb","수업에 출석해요."],["결석하다","be absent","Verb","결석했어요."],
+["시험보다","take a test","Verb","시험 봤어요."],["통과하다","pass","Verb","시험에 통과했어요."],["떨어지다","fail","Verb","시험에 떨어졌어요."],["기록하다","record","Verb","습관을 기록해요."],["정리하다","organize","Verb","책상을 정리해요."],["버리다","throw away","Verb","불필요한 걸 버려요."],["검토하다","review","Verb","계획을 검토해요."],["확인하다","confirm","Verb","시간을 확인해요."],["업데이트하다","update","Verb","앱을 업데이트해요."],["저장하다","save","Verb","파일을 저장해요."],
+["다운로드하다","download","Verb","자료를 다운로드해요."],["업로드하다","upload","Verb","문서를 업로드해요."],["공유하다","share","Verb","링크를 공유해요."],["인쇄하다","print","Verb","문서를 인쇄해요."],["복사하다","copy","Verb","파일을 복사해요."],["붙여넣다","paste","Verb","텍스트를 붙여넣어요."],["삭제하다","delete","Verb","메일을 삭제해요."],["되돌리다","undo","Verb","작업을 되돌려요."],["연결하다","connect","Verb","기기를 연결해요."],["끊기다","disconnect","Verb","인터넷이 끊겼어요."],
+["재시작하다","restart","Verb","휴대폰을 재시작해요."],["제출하다","submit","Verb","파일을 제출해요."],["승인하다","approve","Verb","요청을 승인했어요."],["거절하다","reject","Verb","요청을 거절했어요."],["출근하다","go to work","Verb","아침에 출근해요."],["퇴근하다","leave work","Verb","저녁에 퇴근해요."],["서명하다","sign","Verb","문서에 서명해요."],["협업하다","collaborate","Verb","다른 팀과 협업해요."],["개선하다","improve","Verb","서비스를 개선해요."],["몰입하다","immerse","Verb","작업에 몰입해요."],
+["유지하다","maintain","Verb","상태를 유지해요."],["회복하다","recover","Verb","몸이 회복됐어요."],["조율하다","coordinate","Verb","일정을 조율해요."],["존중하다","respect","Verb","의견을 존중해요."],["수용하다","accept","Verb","현실을 수용해요."],["집약하다","condense","Verb","내용을 집약해요."],["확장하다","expand","Verb","의미를 확장해요."],["축소하다","reduce","Verb","범위를 축소해요."],["개입하다","intervene","Verb","상황에 개입해요."],["관여하다","be involved","Verb","프로젝트에 관여해요."],
+["누구","who","pronoun","누구예요?"],["무엇","what","pronoun","무엇을 해요?"]
+];
+// ─── CONSTANTS ────────────────────────────────────────────────────────────────
+const WORDS_PER_DAY = 10;
+const TOTAL_DAYS = Math.ceil(VOCAB_RAW.length / WORDS_PER_DAY);
+
+function getDay(d) {
+  const start = (d - 1) * WORDS_PER_DAY;
+  return VOCAB_RAW.slice(start, start + WORDS_PER_DAY).map(r => ({
+    kr: r[0], en: r[1], pos: r[2], ex: r[3], custom: false
+  }));
+}
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('kr_state_v2') || '{}'); }
+  catch (e) { return {}; }
+}
+function saveState(s) {
+  try { localStorage.setItem('kr_state_v2', JSON.stringify(s)); } catch (e) {}
+}
+
+let state = loadState();
+if (!state.completedDays)  state.completedDays = [];
+if (!state.wrongWords)     state.wrongWords = [];
+if (!state.streak)         state.streak = 0;
+if (!state.lastDate)       state.lastDate = '';
+if (!state.totalWords)     state.totalWords = 0;
+if (!state.dayCompletedAt) state.dayCompletedAt = {};
+if (!state.wordMastery)    state.wordMastery = {};
+if (!state.evalHistory)    state.evalHistory = [];
+// SRS: per-word scheduling { interval, easeFactor, nextReview, repetitions }
+if (!state.srsData)        state.srsData = {};
+// Custom words added by the user: [{kr, en, pos, ex}]
+if (!state.customWords)    state.customWords = [];
+// Favorites: set of kr strings starred by the user
+if (!state.favorites)      state.favorites = [];
+// Activity log: { 'YYYY-MM-DD': { words: N, minutes: M } }
+if (!state.activityLog)    state.activityLog = {};
+// Migrate old format (plain number) to new format
+Object.keys(state.activityLog).forEach(function(k) {
+  if (typeof state.activityLog[k] === 'number') {
+    state.activityLog[k] = { words: state.activityLog[k], minutes: 0 };
+  }
+});
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function posClass(pos) {
+  return 'pos-' + pos.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z-]/g, '');
+}
+
+// ─── ROMANIZATION (Revised Romanization of Korean, simplified) ────────────────
+(function() {
+  const ini = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const med = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const fin = ['','g','kk','gs','n','nj','nh','d','l','lg','lm','lb','ls','lt','lp','lh','m','b','bs','s','ss','ng','j','ch','k','t','p','h'];
+  window.romanize = function(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i) - 0xAC00;
+      if (code < 0 || code > 11171) { out += str[i]; continue; }
+      const f = Math.floor(code / 588);
+      const m = Math.floor((code % 588) / 28);
+      const l = code % 28;
+      out += ini[f] + med[m] + fin[l];
+    }
+    return out;
+  };
+})();
+
+function allVocab() {
+  const base = VOCAB_RAW.map(r => ({ kr: r[0], en: r[1], pos: r[2], ex: r[3], custom: false }));
+  const custom = state.customWords.map(w => ({ ...w, custom: true }));
+  return [...base, ...custom];
+}
+
+// ─── AUDIO (Google TTS + Web Speech fallback) ─────────────────────────────────
+let koVoice = null;
+let gttsWorking = true; // optimistic: try Google TTS first
+let currentAudio = null;
+
+function loadVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  koVoice = voices.find(v => v.lang.startsWith('ko')) || null;
+}
+if (window.speechSynthesis) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakFallback(text, rate) {
+  if (!window.speechSynthesis) return;
+  rate = rate || 0.88;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'ko-KR';
+  utt.rate = rate;
+  if (koVoice) utt.voice = koVoice;
+  window.speechSynthesis.speak(utt);
+}
+
+function speak(text, rate) {
+  if (!text) return;
+  // Stop any current audio
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  if (!gttsWorking) { speakFallback(text, rate); return; }
+
+  // Google TTS endpoint (no API key needed)
+  const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=ko&client=tw-ob&q='
+    + encodeURIComponent(text);
+
+  const audio = new Audio();
+  audio.crossOrigin = 'anonymous';
+  currentAudio = audio;
+
+  audio.onerror = function() {
+    // CORS or network issue — mark as broken, fall back permanently
+    gttsWorking = false;
+    currentAudio = null;
+    speakFallback(text, rate);
+  };
+
+  audio.oncanplaythrough = function() {
+    audio.play().catch(function() {
+      gttsWorking = false;
+      currentAudio = null;
+      speakFallback(text, rate);
+    });
+  };
+
+  audio.src = url;
+  audio.load();
+}
+
+// ─── SRS ALGORITHM (SM-2 simplified) ─────────────────────────────────────────
+// grade: 0=fail, 1=hard, 2=good, 3=easy
+function srsUpdate(kr, grade) {
+  const now = Date.now();
+  const ONE_DAY = 86400000;
+  let d = state.srsData[kr] || { interval: 1, easeFactor: 2.5, repetitions: 0, nextReview: now };
+
+  if (grade === 0) {
+    // Failed: reset
+    d.repetitions = 0;
+    d.interval = 1;
+  } else {
+    d.repetitions++;
+    if (d.repetitions === 1) {
+      d.interval = 1;
+    } else if (d.repetitions === 2) {
+      d.interval = 6;
+    } else {
+      d.interval = Math.round(d.interval * d.easeFactor);
+    }
+    // Ease factor update
+    const ef = d.easeFactor + (0.1 - (3 - grade) * (0.08 + (3 - grade) * 0.02));
+    d.easeFactor = Math.max(1.3, ef);
+  }
+  d.nextReview = now + d.interval * ONE_DAY;
+  state.srsData[kr] = d;
+}
+
+function getDueSrsWords() {
+  const now = Date.now();
+  // Words that have srsData and are due
+  const due = [];
+  for (const kr in state.srsData) {
+    const d = state.srsData[kr];
+    if (d.nextReview <= now) {
+      const word = allVocab().find(w => w.kr === kr);
+      if (word) due.push(word);
+    }
+  }
+  return due;
+}
+
+function scheduleSrsForDay(dayWords) {
+  // When finishing a day, schedule all its words for SRS if not yet scheduled
+  const now = Date.now();
+  dayWords.forEach(w => {
+    if (!state.srsData[w.kr]) {
+      state.srsData[w.kr] = { interval: 1, easeFactor: 2.5, repetitions: 0, nextReview: now + 86400000 };
+    }
+  });
+}
+
+function updateSrsBadge() {
+  const due = getDueSrsWords().length;
+  const badge = document.getElementById('srs-badge');
+  if (badge) badge.style.display = due > 0 ? 'inline' : 'none';
+}
+
+// ─── GLOBAL UI ────────────────────────────────────────────────────────────────
+function updateGlobalStats() {
+  document.getElementById('total-done').textContent = state.totalWords;
+  document.getElementById('streak-val').textContent  = state.streak;
+  document.getElementById('days-done-val').textContent = state.completedDays.length;
+  updateSrsBadge();
+}
+
+function showTab(tab) {
+  ['learn', 'srs', 'phrases', 'typing', 'review', 'favorites', 'custom', 'progress'].forEach(function(t) {
+    document.getElementById('panel-' + t).style.display = t === tab ? 'block' : 'none';
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+  });
+  if (tab === 'srs')       renderSrsPanel();
+  if (tab === 'phrases')   renderPhrasesPanel();
+  if (tab === 'typing')    renderTypingPanel();
+  if (tab === 'review')    renderReviewPanel();
+  if (tab === 'favorites') renderFavoritesPanel();
+  if (tab === 'custom')    renderCustomPanel();
+  if (tab === 'progress')  renderProgressPanel();
+}
+
+function buildDaySelector() {
+  const sel = document.getElementById('day-selector');
+  sel.innerHTML = '';
+  for (let d = 1; d <= TOTAL_DAYS; d++) {
+    const btn = document.createElement('button');
+    btn.className = 'day-btn';
+    btn.textContent = 'J' + d;
+    btn.dataset.day = d;
+    if (state.completedDays.includes(d)) btn.classList.add('done');
+    btn.onclick = (function(dd) { return function() { startDay(dd); }; })(d);
+    sel.appendChild(btn);
+  }
+}
+
+// ─── MATCH GAME ───────────────────────────────────────────────────────────────
+let currentDay = 0;
+let currentWords = [];
+let matchState = {};
+
+function startDay(d) {
+  currentDay = d;
+  document.querySelectorAll('.day-btn').forEach(function(b) {
+    b.classList.toggle('active', parseInt(b.dataset.day) === d);
+  });
+  currentWords = getDay(d);
+  renderMatch(currentWords, false);
+}
+
+function startReviewGame(words) {
+  currentDay = 0;
+  renderMatch(words, true);
+}
+
+function renderMatch(words, isReview) {
+  const area = document.getElementById('game-area');
+  if (!words || words.length === 0) {
+    area.innerHTML = '<div class="empty-state">Aucun mot à afficher.</div>';
+    return;
+  }
+
+  const leftItems  = shuffle(words);
+  const rightItems = shuffle(words);
+
+  matchState = {
+    words: words, leftItems: leftItems, rightItems: rightItems,
+    leftSel: null, rightSel: null,
+    matched: new Set(), wrongCount: 0,
+    totalPairs: words.length, isReview: isReview,
+    startTime: Date.now(), errors: []
+  };
+
+  area.innerHTML = '';
+
+  // Header
+  const hdr = document.createElement('div');
+  hdr.className = 'game-header';
+
+  const dayLabel = document.createElement('div');
+  dayLabel.className = 'day-label';
+  const daySpan = document.createElement('span');
+  daySpan.textContent = isReview ? '' : currentDay;
+  dayLabel.appendChild(document.createTextNode(isReview ? 'Révision' : 'Jour '));
+  dayLabel.appendChild(daySpan);
+  const modeBadge = document.createElement('span');
+  modeBadge.className = 'mode-badge ' + (isReview ? 'mode-review' : 'mode-new');
+  modeBadge.style.marginLeft = '8px';
+  modeBadge.textContent = isReview ? 'révision' : 'nouveaux mots';
+  dayLabel.appendChild(modeBadge);
+  hdr.appendChild(dayLabel);
+
+  const progWrap = document.createElement('div');
+  progWrap.className = 'progress-wrap';
+  const progBar = document.createElement('div');
+  progBar.className = 'progress-bar';
+  const progFill = document.createElement('div');
+  progFill.className = 'progress-fill';
+  progFill.id = 'prog-fill';
+  progFill.style.width = '0%';
+  progBar.appendChild(progFill);
+  const progTxt = document.createElement('span');
+  progTxt.className = 'progress-txt';
+  progTxt.id = 'prog-txt';
+  progTxt.textContent = '0/' + words.length;
+  progWrap.appendChild(progBar);
+  progWrap.appendChild(progTxt);
+  hdr.appendChild(progWrap);
+  area.appendChild(hdr);
+
+  // Grid
+  const grid = document.createElement('div');
+  grid.className = 'match-game';
+
+  const leftCol  = document.createElement('div');
+  leftCol.className = 'match-col';
+  leftCol.innerHTML = '<div class="match-col-title">Coréen 🇰🇷</div>';
+
+  const rightCol = document.createElement('div');
+  rightCol.className = 'match-col';
+  rightCol.innerHTML = '<div class="match-col-title">Traduction</div>';
+
+  leftItems.forEach(function(w) {
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    card.dataset.key = w.kr;
+    card.dataset.side = 'left';
+    const pc = posClass(w.pos);
+    const krDiv  = document.createElement('div');
+    const krWord = document.createElement('div');
+    krWord.className = 'kr-word';
+    krWord.textContent = w.kr;
+    const posBadge = document.createElement('span');
+    posBadge.className = 'badge-pos ' + pc;
+    posBadge.textContent = w.pos;
+    krDiv.appendChild(krWord);
+    krDiv.appendChild(posBadge);
+    const romanDiv = document.createElement('div');
+    romanDiv.className = 'roman';
+    romanDiv.textContent = window.romanize(w.kr);
+    krDiv.appendChild(romanDiv);
+    card.appendChild(krDiv);
+    card.onclick = function() { speak(w.kr); selectCard(card, 'left', w.kr); };
+    leftCol.appendChild(card);
+  });
+
+  rightItems.forEach(function(w) {
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    card.dataset.key = w.kr;
+    card.dataset.side = 'right';
+    const enWord = document.createElement('div');
+    enWord.className = 'en-word';
+    enWord.textContent = w.en;
+    card.appendChild(enWord);
+    card.onclick = function() { selectCard(card, 'right', w.kr); };
+    rightCol.appendChild(card);
+  });
+
+  grid.appendChild(leftCol);
+  grid.appendChild(rightCol);
+  area.appendChild(grid);
+
+  // Hint row
+  const hintRow = document.createElement('div');
+  hintRow.className = 'hint-row';
+  const hintLbl = document.createElement('span');
+  hintLbl.style.cssText = 'font-size:0.7rem;color:var(--muted)';
+  hintLbl.textContent = 'Exemple :';
+  hintRow.appendChild(hintLbl);
+  words.slice(0, 3).forEach(function(w) {
+    const tag = document.createElement('span');
+    tag.className = 'hint-tag';
+    tag.textContent = w.kr;
+    tag.title = w.ex || '';
+    tag.onclick = function() {
+      if (w.ex) { speak(w.ex, 0.8); alert(w.ex); }
+    };
+    hintRow.appendChild(tag);
+  });
+  area.appendChild(hintRow);
+}
+
+function selectCard(card, side, key) {
+  if (card.classList.contains('matched')) return;
+
+  if (side === 'left') {
+    if (matchState.leftSel) matchState.leftSel.classList.remove('selected');
+    matchState.leftSel = card;
+    card.classList.add('selected');
+  } else {
+    if (matchState.rightSel) matchState.rightSel.classList.remove('selected');
+    matchState.rightSel = card;
+    card.classList.add('selected');
+  }
+
+  if (matchState.leftSel && matchState.rightSel) {
+    const lKey = matchState.leftSel.dataset.key;
+    const rKey = matchState.rightSel.dataset.key;
+
+    if (lKey === rKey) {
+      matchState.leftSel.classList.remove('selected');
+      matchState.rightSel.classList.remove('selected');
+      matchState.leftSel.classList.add('matched');
+      matchState.rightSel.classList.add('matched');
+      matchState.matched.add(lKey);
+      speak(lKey);
+      matchState.leftSel  = null;
+      matchState.rightSel = null;
+
+      const pct = Math.round(matchState.matched.size / matchState.totalPairs * 100);
+      const fill = document.getElementById('prog-fill');
+      const txt  = document.getElementById('prog-txt');
+      if (fill) fill.style.width = pct + '%';
+      if (txt)  txt.textContent  = matchState.matched.size + '/' + matchState.totalPairs;
+
+      if (matchState.matched.size === matchState.totalPairs) {
+        setTimeout(showMatchResult, 400);
+      }
+    } else {
+      matchState.wrongCount++;
+      matchState.errors.push(lKey);
+      const lCard = matchState.leftSel;
+      const rCard = matchState.rightSel;
+      matchState.leftSel  = null;
+      matchState.rightSel = null;
+      lCard.classList.remove('selected');
+      rCard.classList.remove('selected');
+      lCard.classList.add('wrong-flash');
+      rCard.classList.add('wrong-flash');
+      setTimeout(function() {
+        lCard.classList.remove('wrong-flash');
+        rCard.classList.remove('wrong-flash');
+      }, 500);
+    }
+  }
+}
+
+function showMatchResult() {
+  const area    = document.getElementById('game-area');
+  const elapsed = Math.round((Date.now() - matchState.startTime) / 1000);
+  const total   = matchState.totalPairs;
+  const errors  = matchState.wrongCount;
+  const score   = Math.max(0, Math.round(100 - (errors / total) * 30));
+  const circ    = 2 * Math.PI * 28;
+  const dash    = Math.round((score / 100) * circ);
+
+  if (!matchState.isReview) {
+    if (!state.completedDays.includes(currentDay)) {
+      state.completedDays.push(currentDay);
+      state.totalWords += total;
+      state.dayCompletedAt[currentDay] = Date.now();
+    }
+    // Track wrong words
+    matchState.errors.forEach(function(kr) {
+      if (!state.wrongWords.includes(kr)) state.wrongWords.push(kr);
+    });
+    // Remove correct ones from wrong list
+    const corrects = matchState.words.map(function(w) { return w.kr; }).filter(function(kr) {
+      return !matchState.errors.includes(kr);
+    });
+    state.wrongWords = state.wrongWords.filter(function(kr) {
+      return !corrects.includes(kr) || matchState.errors.includes(kr);
+    });
+    // Schedule for SRS
+    scheduleSrsForDay(matchState.words);
+    // Update SRS grades for errors
+    matchState.errors.forEach(function(kr) { srsUpdate(kr, 0); });
+
+    // Streak
+    const today = new Date().toDateString();
+    if (state.lastDate !== today) {
+      state.streak++;
+      state.lastDate = today;
+    }
+    // Activity log
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const sessionMinutes = Math.round((Date.now() - matchState.startTime) / 60000);
+    if (!state.activityLog[todayKey]) state.activityLog[todayKey] = { words: 0, minutes: 0 };
+    state.activityLog[todayKey].words   += total;
+    state.activityLog[todayKey].minutes += sessionMinutes;
+    saveState(state);
+    buildDaySelector();
+    updateGlobalStats();
+  }
+
+  // Build result DOM (no template literals to avoid nesting bugs)
+  area.innerHTML = '';
+  const screen = document.createElement('div');
+  screen.className = 'result-screen';
+
+  // Ring
+  const ring = document.createElement('div');
+  ring.className = 'score-ring';
+  ring.innerHTML = '<svg width="72" height="72" viewBox="0 0 72 72">'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="#c084fc" stroke-width="5"'
+    + ' stroke-dasharray="' + dash + ' ' + circ.toFixed(1) + '" stroke-linecap="round"/>'
+    + '</svg><div class="score-ring-text">' + score + '%</div>';
+  screen.appendChild(ring);
+
+  const title = document.createElement('div');
+  title.className = 'result-title';
+  title.textContent = score >= 90 ? '완벽해요!' : score >= 70 ? '잘했어요!' : '계속해봐요!';
+  screen.appendChild(title);
+
+  const sub = document.createElement('div');
+  sub.className = 'result-sub';
+  sub.textContent = score >= 90 ? 'Excellent travail !' : score >= 70 ? 'Bien joué, continuez !' : 'Réessayez, vous pouvez y arriver !';
+  screen.appendChild(sub);
+
+  const stats = document.createElement('div');
+  stats.className = 'result-stats';
+
+  const s1 = document.createElement('div'); s1.className = 'result-stat';
+  s1.innerHTML = '<div class="result-stat-val" style="color:var(--success)">' + (total - new Set(matchState.errors).size) + '</div><div class="result-stat-lbl">Corrects</div>';
+  const s2 = document.createElement('div'); s2.className = 'result-stat';
+  s2.innerHTML = '<div class="result-stat-val" style="color:' + (errors > 0 ? 'var(--danger)' : 'var(--muted)') + '">' + errors + '</div><div class="result-stat-lbl">Erreurs</div>';
+  const s3 = document.createElement('div'); s3.className = 'result-stat';
+  s3.innerHTML = '<div class="result-stat-val" style="color:var(--muted)">' + elapsed + 's</div><div class="result-stat-lbl">Temps</div>';
+  stats.appendChild(s1); stats.appendChild(s2); stats.appendChild(s3);
+  screen.appendChild(stats);
+
+  const actRow = document.createElement('div');
+  actRow.className = 'action-row';
+
+  const btnReplay = document.createElement('button');
+  btnReplay.className = 'btn';
+  btnReplay.textContent = 'Rejouer';
+  btnReplay.onclick = function() { startDay(currentDay); };
+  actRow.appendChild(btnReplay);
+
+  if (!matchState.isReview && currentDay < TOTAL_DAYS) {
+    const btnNext = document.createElement('button');
+    btnNext.className = 'btn btn-primary';
+    btnNext.textContent = 'Jour ' + (currentDay + 1) + ' →';
+    btnNext.onclick = function() { startDay(currentDay + 1); };
+    actRow.appendChild(btnNext);
+  }
+
+  if (state.wrongWords.length > 0) {
+    const btnRev = document.createElement('button');
+    btnRev.className = 'btn';
+    btnRev.style.cssText = 'border-color:rgba(251,191,36,0.3);color:var(--warning)';
+    btnRev.textContent = 'Réviser erreurs';
+    btnRev.onclick = function() { showTab('review'); };
+    actRow.appendChild(btnRev);
+  }
+  screen.appendChild(actRow);
+
+  // Words recap
+  const recapTitle = document.createElement('div');
+  recapTitle.className = 'review-words';
+  const secTitle = document.createElement('div');
+  secTitle.className = 'section-title';
+  secTitle.textContent = 'Mots du jour';
+  recapTitle.appendChild(secTitle);
+  const reviewGrid = document.createElement('div');
+  reviewGrid.className = 'review-grid';
+  matchState.words.forEach(function(w) {
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    const hadError = matchState.errors.includes(w.kr);
+    if (hadError) item.style.borderColor = 'rgba(248,113,113,0.25)';
+    const kr  = document.createElement('div'); kr.className  = 'review-kr';  kr.textContent = w.kr;
+    const en  = document.createElement('div'); en.className  = 'review-en';  en.textContent = w.en;
+    const pos = document.createElement('span'); pos.className = 'badge-pos ' + posClass(w.pos); pos.textContent = w.pos;
+    const romanDiv = document.createElement('div'); romanDiv.className = 'roman'; romanDiv.textContent = window.romanize(w.kr);
+    // Favorite star
+    const star = document.createElement('span');
+    star.className = 'fav-star' + (state.favorites.includes(w.kr) ? ' active' : '');
+    star.textContent = '★';
+    star.title = 'Ajouter aux favoris';
+    star.onclick = function(e) { e.stopPropagation(); toggleFavorite(w.kr, star); };
+    // SRS next review
+    const srsD = state.srsData[w.kr];
+    const srsTxt = document.createElement('div');
+    srsTxt.className = 'srs-badge';
+    if (srsD) {
+      const days = Math.round((srsD.nextReview - Date.now()) / 86400000);
+      srsTxt.textContent = days <= 0 ? 'SRS: dû' : 'SRS: J+' + days;
+    }
+    const topRow2 = document.createElement('div');
+    topRow2.style.cssText = 'display:flex;justify-content:space-between;align-items:flex-start';
+    const leftPart = document.createElement('div');
+    leftPart.appendChild(kr); leftPart.appendChild(romanDiv); leftPart.appendChild(en); leftPart.appendChild(pos);
+    topRow2.appendChild(leftPart); topRow2.appendChild(star);
+    item.appendChild(topRow2); item.appendChild(srsTxt);
+    item.onclick = function() { speak(w.kr); };
+    item.style.cursor = 'pointer';
+    reviewGrid.appendChild(item);
+  });
+  recapTitle.appendChild(reviewGrid);
+  screen.appendChild(recapTitle);
+  area.appendChild(screen);
+}
+
+// ─── SRS PANEL ───────────────────────────────────────────────────────────────
+let srsQueue = [];
+let srsIdx   = 0;
+let srsAnswered = false;
+let srsMode = 'classic'; // 'classic' or 'qcm'
+let srsQcmScore = { correct: 0, wrong: 0 };
+
+function renderSrsPanel() {
+  const area = document.getElementById('srs-area');
+  area.innerHTML = '';
+
+  // Mode toggle
+  const modeRow = document.createElement('div');
+  modeRow.style.cssText = 'display:flex;gap:6px;align-items:center;margin-bottom:1rem';
+
+  const modeLabel = document.createElement('span');
+  modeLabel.style.cssText = 'font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-right:4px';
+  modeLabel.textContent = 'Mode :';
+  modeRow.appendChild(modeLabel);
+
+  [{ key: 'classic', label: '📖 Classique' }, { key: 'qcm', label: '🎯 Quiz QCM' }].forEach(function(m) {
+    const btn = document.createElement('button');
+    btn.className = 'btn' + (srsMode === m.key ? ' btn-primary' : '');
+    btn.style.cssText = 'font-size:0.75rem;padding:6px 14px';
+    btn.textContent = m.label;
+    btn.onclick = function() {
+      srsMode = m.key;
+      renderSrsPanel();
+    };
+    modeRow.appendChild(btn);
+  });
+  area.appendChild(modeRow);
+
+  const infoBox = document.createElement('div');
+  infoBox.className = 'srs-info-box';
+  if (srsMode === 'qcm') {
+    infoBox.innerHTML = '<strong>Quiz QCM</strong> — Choisis la bonne traduction parmi 4 options. Pas d\'auto-évaluation : la réponse est soit juste, soit fausse. Le SRS est mis à jour automatiquement selon ton résultat.';
+  } else {
+    infoBox.innerHTML = '<strong>Répétition espacée (SRS)</strong> — Les mots sont planifiés automatiquement selon un algorithme (SM-2). Quand tu réponds, note ta facilité : le prochain intervalle est ajusté en conséquence. Plus tu réussis, plus les révisions s\'espacent.';
+  }
+  area.appendChild(infoBox);
+
+  const due = getDueSrsWords();
+  if (due.length === 0) {
+    const msg = document.createElement('div');
+    msg.className = 'empty-state';
+    let minTs = Infinity;
+    for (const kr in state.srsData) {
+      if (state.srsData[kr].nextReview < minTs) minTs = state.srsData[kr].nextReview;
+    }
+    if (minTs === Infinity) {
+      msg.innerHTML = 'Complète des jours d\'apprentissage pour débloquer le SRS !';
+    } else {
+      const daysUntil = Math.ceil((minTs - Date.now()) / 86400000);
+      msg.innerHTML = 'Aucun mot à réviser maintenant.<br>Prochaine révision dans <strong style="color:var(--accent)">' + daysUntil + ' jour(s)</strong>.';
+    }
+    area.appendChild(msg);
+    return;
+  }
+
+  srsQueue    = shuffle(due);
+  srsIdx      = 0;
+  srsAnswered = false;
+  srsQcmScore = { correct: 0, wrong: 0 };
+
+  const banner = document.createElement('div');
+  banner.className = 'eval-pending-banner';
+  const dot = document.createElement('div'); dot.className = 'eval-dot';
+  const bannerTxt = document.createElement('div');
+  bannerTxt.innerHTML = '<strong>' + due.length + ' mot(s)</strong> à réviser' + (srsMode === 'qcm' ? ' — mode Quiz QCM' : ' maintenant');
+  banner.appendChild(dot); banner.appendChild(bannerTxt);
+  area.appendChild(banner);
+
+  const gameDiv = document.createElement('div');
+  gameDiv.id = 'srs-game';
+  area.appendChild(gameDiv);
+
+  if (srsMode === 'qcm') {
+    renderSrsQcmQuestion();
+  } else {
+    renderSrsQuestion();
+  }
+}
+
+function renderSrsQuestion() {
+  const game = document.getElementById('srs-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  if (srsIdx >= srsQueue.length) {
+    renderSrsResult();
+    return;
+  }
+
+  const word = srsQueue[srsIdx];
+  srsAnswered = false;
+
+  // Counter
+  const counter = document.createElement('div');
+  counter.className = 'eval-counter';
+  counter.textContent = (srsIdx + 1) + ' / ' + srsQueue.length;
+  game.appendChild(counter);
+
+  // Progress bar
+  const pb = document.createElement('div'); pb.className = 'progress-bar'; pb.style.cssText = 'width:100%;margin-bottom:1rem';
+  const pf = document.createElement('div'); pf.className = 'progress-fill';
+  pf.style.width = Math.round(srsIdx / srsQueue.length * 100) + '%';
+  pb.appendChild(pf); game.appendChild(pb);
+
+  const card = document.createElement('div');
+  card.className = 'eval-card';
+
+  // POS + mastery row
+  const catRow = document.createElement('div');
+  catRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem';
+  const srsD = state.srsData[word.kr] || {};
+  const rep  = srsD.repetitions || 0;
+  const mastLabel = rep >= 5 ? 'Expert' : rep >= 2 ? 'En cours' : 'Débutant';
+  const mastCls   = rep >= 5 ? 'mastery-2' : rep >= 2 ? 'mastery-1' : 'mastery-0';
+  catRow.innerHTML = '<span class="badge-pos ' + posClass(word.pos) + '">' + word.pos + '</span>'
+    + '<span class="mastery-pill ' + mastCls + '">' + mastLabel + ' · rep.' + rep + '</span>';
+  card.appendChild(catRow);
+
+  // Word display — show Korean, ask to recall French
+  const krDisplay = document.createElement('div');
+  krDisplay.style.cssText = 'text-align:center;font-family:"Noto Sans KR",sans-serif;font-size:2rem;font-weight:700;margin:1rem 0 0.5rem;color:var(--text)';
+  krDisplay.textContent = word.kr;
+  krDisplay.onclick = function() { speak(word.kr); };
+  krDisplay.style.cursor = 'pointer';
+  krDisplay.title = 'Cliquer pour entendre';
+  card.appendChild(krDisplay);
+
+  const prompt = document.createElement('div');
+  prompt.style.cssText = 'text-align:center;font-size:0.78rem;color:var(--muted);margin-bottom:1.5rem';
+  prompt.textContent = 'Essaie de te souvenir de la traduction, puis révèle';
+  card.appendChild(prompt);
+
+  // Reveal button
+  const revealBtn = document.createElement('button');
+  revealBtn.className = 'btn btn-primary';
+  revealBtn.style.cssText = 'width:100%;margin-bottom:1rem';
+  revealBtn.textContent = 'Révéler la traduction';
+  revealBtn.onclick = function() {
+    revealBtn.style.display = 'none';
+    answerDiv.style.display = 'block';
+    speak(word.kr);
+  };
+  card.appendChild(revealBtn);
+
+  // Answer area (hidden until reveal)
+  const answerDiv = document.createElement('div');
+  answerDiv.style.display = 'none';
+
+  const enDisplay = document.createElement('div');
+  enDisplay.style.cssText = 'text-align:center;font-size:1.2rem;color:var(--accent);margin-bottom:0.5rem;font-weight:500';
+  enDisplay.textContent = word.en;
+  answerDiv.appendChild(enDisplay);
+
+  if (word.ex) {
+    const exDisplay = document.createElement('div');
+    exDisplay.style.cssText = 'text-align:center;font-family:"Noto Sans KR",sans-serif;font-size:0.85rem;color:var(--muted);margin-bottom:1.25rem';
+    exDisplay.textContent = word.ex;
+    answerDiv.appendChild(exDisplay);
+  }
+
+  const gradePrompt = document.createElement('div');
+  gradePrompt.style.cssText = 'text-align:center;font-size:0.75rem;color:var(--muted);margin-bottom:0.75rem';
+  gradePrompt.textContent = 'Comment c\'était ?';
+  answerDiv.appendChild(gradePrompt);
+
+  const gradeRow = document.createElement('div');
+  gradeRow.style.cssText = 'display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
+
+  const grades = [
+    { label: 'Oublié', cls: 'btn-danger', g: 0 },
+    { label: 'Difficile', cls: '', g: 1 },
+    { label: 'Bien', cls: '', g: 2 },
+    { label: 'Facile', cls: 'btn-primary', g: 3 }
+  ];
+
+  grades.forEach(function(gr) {
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + gr.cls;
+    btn.textContent = gr.label;
+    btn.onclick = function() {
+      if (srsAnswered) return;
+      srsAnswered = true;
+      srsUpdate(word.kr, gr.g);
+      saveState(state);
+      updateSrsBadge();
+      srsIdx++;
+      renderSrsQuestion();
+    };
+    gradeRow.appendChild(btn);
+  });
+  answerDiv.appendChild(gradeRow);
+  card.appendChild(answerDiv);
+  game.appendChild(card);
+}
+
+function renderSrsResult() {
+  const game = document.getElementById('srs-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  const screen = document.createElement('div');
+  screen.className = 'result-screen';
+
+  const title = document.createElement('div');
+  title.className = 'result-title';
+  title.textContent = 'Révision SRS terminée !';
+  screen.appendChild(title);
+
+  const sub = document.createElement('div');
+  sub.className = 'result-sub';
+  sub.textContent = srsQueue.length + ' mot(s) révisés. Les intervalles ont été mis à jour.';
+  screen.appendChild(sub);
+
+  const actRow = document.createElement('div');
+  actRow.className = 'action-row';
+  const btnLearn = document.createElement('button');
+  btnLearn.className = 'btn btn-primary';
+  btnLearn.textContent = 'Continuer à apprendre';
+  btnLearn.onclick = function() { showTab('learn'); };
+  actRow.appendChild(btnLearn);
+  screen.appendChild(actRow);
+  game.appendChild(screen);
+}
+
+// ─── SRS QCM MODE ────────────────────────────────────────────────────────────
+function renderSrsQcmQuestion() {
+  const game = document.getElementById('srs-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  if (srsIdx >= srsQueue.length) {
+    renderSrsQcmResult();
+    return;
+  }
+
+  const word = srsQueue[srsIdx];
+  srsAnswered = false;
+
+  // Counter + progress
+  const counter = document.createElement('div');
+  counter.className = 'eval-counter';
+  counter.textContent = (srsIdx + 1) + ' / ' + srsQueue.length;
+  game.appendChild(counter);
+
+  const pb = document.createElement('div'); pb.className = 'progress-bar'; pb.style.cssText = 'width:100%;margin-bottom:1rem';
+  const pf = document.createElement('div'); pf.className = 'progress-fill';
+  pf.style.width = Math.round(srsIdx / srsQueue.length * 100) + '%';
+  pb.appendChild(pf); game.appendChild(pb);
+
+  // Card
+  const card = document.createElement('div');
+  card.className = 'eval-card';
+
+  // POS + mastery row
+  const catRow = document.createElement('div');
+  catRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem';
+  const srsD = state.srsData[word.kr] || {};
+  const rep  = srsD.repetitions || 0;
+  const mastLabel = rep >= 5 ? 'Expert' : rep >= 2 ? 'En cours' : 'Débutant';
+  const mastCls   = rep >= 5 ? 'mastery-2' : rep >= 2 ? 'mastery-1' : 'mastery-0';
+  catRow.innerHTML = '<span class="badge-pos ' + posClass(word.pos) + '">' + word.pos + '</span>'
+    + '<span class="mastery-pill ' + mastCls + '">' + mastLabel + ' · rep.' + rep + '</span>';
+  card.appendChild(catRow);
+
+  // Korean word display
+  const krDisplay = document.createElement('div');
+  krDisplay.style.cssText = 'text-align:center;font-family:"Noto Sans KR",sans-serif;font-size:2rem;font-weight:700;margin:0.5rem 0 0.25rem;color:var(--text);cursor:pointer';
+  krDisplay.textContent = word.kr;
+  krDisplay.title = 'Cliquer pour entendre';
+  krDisplay.onclick = function() { speak(word.kr); };
+  card.appendChild(krDisplay);
+
+  const subPrompt = document.createElement('div');
+  subPrompt.style.cssText = 'text-align:center;font-size:0.75rem;color:var(--muted);margin-bottom:1.5rem';
+  subPrompt.textContent = 'Quelle est la bonne traduction ?';
+  card.appendChild(subPrompt);
+
+  // Build 4 options: 1 correct + 3 random distractors from allVocab
+  const vocab = allVocab();
+  const distractors = shuffle(vocab.filter(function(v) { return v.kr !== word.kr; })).slice(0, 3);
+  const options = shuffle([word].concat(distractors));
+
+  const optGrid = document.createElement('div');
+  optGrid.className = 'qcm-options';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  options.forEach(function(opt, i) {
+    const btn = document.createElement('button');
+    btn.className = 'qcm-btn';
+    btn.innerHTML = '<span class="qcm-letter">' + letters[i] + '</span>' + opt.en;
+    btn.onclick = function() {
+      if (srsAnswered) return;
+      srsAnswered = true;
+
+      const isCorrect = opt.kr === word.kr;
+
+      // Visual feedback on all buttons
+      options.forEach(function(o, j) {
+        const b = optGrid.querySelectorAll('.qcm-btn')[j];
+        b.disabled = true;
+        if (o.kr === word.kr) b.classList.add('correct');
+        else if (o.kr === opt.kr && !isCorrect) b.classList.add('wrong');
+      });
+
+      // Update SRS
+      if (isCorrect) {
+        srsQcmScore.correct++;
+        srsUpdate(word.kr, 3); // grade 3 = Facile
+      } else {
+        srsQcmScore.wrong++;
+        srsUpdate(word.kr, 0); // grade 0 = Oublié
+      }
+      saveState(state);
+      updateSrsBadge();
+
+      // Feedback message
+      const feedback = document.createElement('div');
+      feedback.className = 'eval-feedback ' + (isCorrect ? 'good' : 'bad');
+      feedback.innerHTML = isCorrect
+        ? '✓ Correct ! <span style="font-family:\'Noto Sans KR\',sans-serif">' + word.kr + '</span> = ' + word.en
+        : '✗ La bonne réponse était : <strong>' + word.en + '</strong>';
+      if (word.ex && !isCorrect) {
+        const exLine = document.createElement('div');
+        exLine.style.cssText = 'font-family:"Noto Sans KR",sans-serif;font-size:0.75rem;opacity:0.8;margin-top:4px';
+        exLine.textContent = word.ex;
+        feedback.appendChild(exLine);
+      }
+      card.appendChild(feedback);
+
+      // Auto-advance after 1.2s
+      setTimeout(function() {
+        srsIdx++;
+        renderSrsQcmQuestion();
+      }, isCorrect ? 900 : 1800);
+    };
+    optGrid.appendChild(btn);
+  });
+
+  card.appendChild(optGrid);
+
+  // Score tracker
+  const scoreBar = document.createElement('div');
+  scoreBar.style.cssText = 'display:flex;justify-content:center;gap:1.5rem;margin-top:1.25rem;font-family:"DM Mono",monospace;font-size:0.75rem';
+  scoreBar.innerHTML = '<span style="color:var(--success)">✓ ' + srsQcmScore.correct + '</span>'
+    + '<span style="color:var(--danger)">✗ ' + srsQcmScore.wrong + '</span>';
+  card.appendChild(scoreBar);
+
+  game.appendChild(card);
+  speak(word.kr);
+}
+
+function renderSrsQcmResult() {
+  const game = document.getElementById('srs-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  const total = srsQcmScore.correct + srsQcmScore.wrong;
+  const pct   = total > 0 ? Math.round(srsQcmScore.correct / total * 100) : 0;
+  const circ  = 2 * Math.PI * 28;
+  const dash  = Math.round((pct / 100) * circ);
+
+  const screen = document.createElement('div');
+  screen.className = 'result-screen';
+
+  const ring = document.createElement('div');
+  ring.className = 'score-ring';
+  ring.innerHTML = '<svg width="72" height="72" viewBox="0 0 72 72">'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="#c084fc" stroke-width="5"'
+    + ' stroke-dasharray="' + dash + ' ' + circ.toFixed(1) + '" stroke-linecap="round"/>'
+    + '</svg><div class="score-ring-text">' + pct + '%</div>';
+  screen.appendChild(ring);
+
+  const title = document.createElement('div');
+  title.className = 'result-title';
+  title.textContent = pct >= 90 ? '완벽해요! 🎉' : pct >= 70 ? '잘했어요! 👍' : '계속해봐요! 💪';
+  screen.appendChild(title);
+
+  const sub = document.createElement('div');
+  sub.className = 'result-sub';
+  sub.textContent = 'Quiz QCM terminé — ' + srsQueue.length + ' mot(s) révisés.';
+  screen.appendChild(sub);
+
+  const stats = document.createElement('div');
+  stats.className = 'result-stats';
+  const s1 = document.createElement('div'); s1.className = 'result-stat';
+  s1.innerHTML = '<div class="result-stat-val" style="color:var(--success)">' + srsQcmScore.correct + '</div><div class="result-stat-lbl">Corrects</div>';
+  const s2 = document.createElement('div'); s2.className = 'result-stat';
+  s2.innerHTML = '<div class="result-stat-val" style="color:var(--danger)">' + srsQcmScore.wrong + '</div><div class="result-stat-lbl">Erreurs</div>';
+  stats.appendChild(s1); stats.appendChild(s2);
+  screen.appendChild(stats);
+
+  const actRow = document.createElement('div');
+  actRow.className = 'action-row';
+
+  if (getDueSrsWords().length > 0) {
+    const btnAgain = document.createElement('button');
+    btnAgain.className = 'btn btn-primary';
+    btnAgain.textContent = 'Rejouer QCM';
+    btnAgain.onclick = function() { renderSrsPanel(); };
+    actRow.appendChild(btnAgain);
+  }
+
+  const btnLearn = document.createElement('button');
+  btnLearn.className = 'btn';
+  btnLearn.textContent = 'Continuer à apprendre';
+  btnLearn.onclick = function() { showTab('learn'); };
+  actRow.appendChild(btnLearn);
+  screen.appendChild(actRow);
+  game.appendChild(screen);
+}
+
+// ─── REVIEW PANEL ────────────────────────────────────────────────────────────
+function renderReviewPanel() {
+  const area   = document.getElementById('review-area');
+  const wrongs = [...new Set(state.wrongWords)];
+
+  if (wrongs.length === 0) {
+    area.innerHTML = '<div class="empty-state">Aucun mot à réviser !<br>Bravo, tout est acquis.</div>';
+    return;
+  }
+
+  const words = wrongs.map(function(kr) {
+    return allVocab().find(function(w) { return w.kr === kr; });
+  }).filter(Boolean);
+
+  area.innerHTML = '';
+
+  const infoDiv = document.createElement('div');
+  infoDiv.style.cssText = 'margin-bottom:0.5rem;font-size:0.82rem;color:var(--muted)';
+  infoDiv.textContent = words.length + ' mot(s) à revoir';
+  area.appendChild(infoDiv);
+
+  const grid = document.createElement('div');
+  grid.className = 'review-grid';
+  words.forEach(function(w) {
+    const pc   = posClass(w.pos);
+    const item = document.createElement('div');
+    item.className  = 'review-item';
+    item.style.cursor = 'pointer';
+    item.title = '🔊 ' + w.kr;
+    const kr  = document.createElement('div');  kr.className  = 'review-kr'; kr.textContent = w.kr;
+    const en  = document.createElement('div');  en.className  = 'review-en'; en.textContent = w.en;
+    const pos = document.createElement('span'); pos.className = 'badge-pos ' + pc; pos.textContent = w.pos;
+    const ex  = document.createElement('div');
+    ex.style.cssText = 'font-size:0.65rem;color:rgba(192,132,252,0.5);margin-top:4px;font-style:italic;font-family:"Noto Sans KR",sans-serif';
+    ex.textContent = w.ex || '';
+    item.appendChild(kr); item.appendChild(en); item.appendChild(pos); item.appendChild(ex);
+    item.onclick = function() { speak(w.kr); };
+    grid.appendChild(item);
+  });
+  area.appendChild(grid);
+
+  const actRow = document.createElement('div');
+  actRow.className = 'action-row';
+  actRow.style.marginTop = '1.5rem';
+
+  const btnPractice = document.createElement('button');
+  btnPractice.className = 'btn btn-primary';
+  btnPractice.textContent = 'Pratiquer ces mots';
+  btnPractice.onclick = function() {
+    showTab('learn');
+    startReviewGame(words.slice(0, 10));
+  };
+  actRow.appendChild(btnPractice);
+
+  const btnClear = document.createElement('button');
+  btnClear.className = 'btn btn-danger';
+  btnClear.textContent = 'Tout effacer';
+  btnClear.onclick = function() {
+    if (confirm('Effacer tous les mots à réviser ?')) {
+      state.wrongWords = [];
+      saveState(state);
+      renderReviewPanel();
+    }
+  };
+  actRow.appendChild(btnClear);
+  area.appendChild(actRow);
+}
+
+// ─── CUSTOM WORDS PANEL ──────────────────────────────────────────────────────
+function renderCustomPanel() {
+  const area = document.getElementById('custom-area');
+  area.innerHTML = '';
+
+  const formDiv = document.createElement('div');
+  formDiv.className = 'custom-form';
+
+  const formTitle = document.createElement('div');
+  formTitle.style.cssText = 'font-size:0.85rem;font-weight:600;margin-bottom:1rem;color:var(--text)';
+  formTitle.textContent = 'Ajouter un nouveau mot';
+  formDiv.appendChild(formTitle);
+
+  const row1 = document.createElement('div'); row1.className = 'form-row';
+  const inputKr = document.createElement('input');
+  inputKr.className = 'form-input';
+  inputKr.placeholder = 'Coréen (ex: 사과)';
+  inputKr.id = 'input-kr';
+
+  const inputEn = document.createElement('input');
+  inputEn.className = 'form-input';
+  inputEn.placeholder = 'Traduction (ex: apple)';
+  inputEn.id = 'input-en';
+
+  row1.appendChild(inputKr); row1.appendChild(inputEn);
+  formDiv.appendChild(row1);
+
+  const row2 = document.createElement('div'); row2.className = 'form-row';
+  const selectPos = document.createElement('select');
+  selectPos.className = 'form-input';
+  selectPos.id = 'input-pos';
+  ['noun', 'verb', 'adjective', 'adverb', 'Expression', 'custom'].forEach(function(p) {
+    const opt = document.createElement('option'); opt.value = p; opt.textContent = p;
+    selectPos.appendChild(opt);
+  });
+
+  const inputEx = document.createElement('input');
+  inputEx.className = 'form-input';
+  inputEx.placeholder = 'Exemple (optionnel)';
+  inputEx.id = 'input-ex';
+
+  row2.appendChild(selectPos); row2.appendChild(inputEx);
+  formDiv.appendChild(row2);
+
+  const addBtn = document.createElement('button');
+  addBtn.className = 'btn btn-primary';
+  addBtn.style.cssText = 'width:100%;margin-top:8px';
+  addBtn.textContent = 'Ajouter le mot';
+  addBtn.onclick = function() {
+    const kr = document.getElementById('input-kr').value.trim();
+    const en = document.getElementById('input-en').value.trim();
+    const pos = document.getElementById('input-pos').value;
+    const ex  = document.getElementById('input-ex').value.trim();
+    if (!kr || !en) { alert('Veuillez remplir le mot coréen et la traduction.'); return; }
+    if (state.customWords.find(function(w) { return w.kr === kr; })) {
+      alert('Ce mot existe déjà dans tes mots personnalisés.'); return;
+    }
+    state.customWords.push({ kr: kr, en: en, pos: pos, ex: ex || kr + '.' });
+    // Schedule for SRS immediately
+    state.srsData[kr] = { interval: 1, easeFactor: 2.5, repetitions: 0, nextReview: Date.now() };
+    saveState(state);
+    renderCustomPanel();
+  };
+  formDiv.appendChild(addBtn);
+  area.appendChild(formDiv);
+
+  // Custom word list
+  if (state.customWords.length > 0) {
+    const listTitle = document.createElement('div');
+    listTitle.className = 'section-title';
+    listTitle.textContent = 'Mes mots (' + state.customWords.length + ')';
+    area.appendChild(listTitle);
+
+    const list = document.createElement('div');
+    list.className = 'custom-list';
+    state.customWords.forEach(function(w, i) {
+      const item = document.createElement('div');
+      item.className = 'custom-item';
+
+      const krEl  = document.createElement('div'); krEl.className  = 'custom-item-kr'; krEl.textContent = w.kr;
+      const enEl  = document.createElement('div'); enEl.className  = 'custom-item-en'; enEl.textContent = w.en;
+      const posEl = document.createElement('span'); posEl.className = 'badge-pos pos-custom'; posEl.textContent = w.pos;
+
+      const speak_btn = document.createElement('button');
+      speak_btn.className = 'btn';
+      speak_btn.style.cssText = 'padding:4px 8px;font-size:0.7rem';
+      speak_btn.textContent = '🔊';
+      speak_btn.onclick = function() { speak(w.kr); };
+
+      const delBtn = document.createElement('span');
+      delBtn.className = 'custom-del';
+      delBtn.textContent = 'Suppr.';
+      delBtn.onclick = function() {
+        if (confirm('Supprimer "' + w.kr + '" ?')) {
+          state.customWords.splice(i, 1);
+          delete state.srsData[w.kr];
+          saveState(state);
+          renderCustomPanel();
+        }
+      };
+      item.appendChild(krEl); item.appendChild(enEl); item.appendChild(posEl);
+      item.appendChild(speak_btn); item.appendChild(delBtn);
+      list.appendChild(item);
+    });
+    area.appendChild(list);
+  } else {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.style.paddingTop = '1rem';
+    empty.textContent = 'Tu n\'as pas encore ajouté de mots personnalisés.';
+    area.appendChild(empty);
+  }
+
+  // Export / Import
+  const dataRow = document.createElement('div');
+  dataRow.className = 'data-row';
+
+  const exportBtn = document.createElement('button');
+  exportBtn.className = 'btn';
+  exportBtn.textContent = 'Exporter mes données';
+  exportBtn.onclick = function() {
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = 'koreeen_sauvegarde.json';
+    a.click(); URL.revokeObjectURL(url);
+  };
+
+  const importBtn = document.createElement('button');
+  importBtn.className = 'btn';
+  importBtn.textContent = 'Importer une sauvegarde';
+  importBtn.onclick = function() {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = '.json';
+    input.onchange = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          Object.assign(state, imported);
+          saveState(state);
+          alert('Sauvegarde importée !');
+          buildDaySelector();
+          updateGlobalStats();
+          renderCustomPanel();
+        } catch (err) {
+          alert('Fichier invalide.');
+        }
+      };
+      reader.readAsText(file);
+    };
+    input.click();
+  };
+
+  dataRow.appendChild(exportBtn); dataRow.appendChild(importBtn);
+  area.appendChild(dataRow);
+}
+
+// ─── PROGRESS PANEL ───────────────────────────────────────────────────────────
+function renderProgressPanel() {
+  const area = document.getElementById('progress-area');
+  const done = state.completedDays.length;
+  const pct  = Math.round(done / TOTAL_DAYS * 100);
+  const circ = 2 * Math.PI * 44;
+  const dash = Math.round(pct / 100 * circ);
+
+  // Category stats
+  const catStats = {};
+  VOCAB_RAW.forEach(function(r) {
+    const pos = r[2];
+    if (!catStats[pos]) catStats[pos] = { total: 0, learned: 0 };
+    catStats[pos].total++;
+  });
+  state.completedDays.forEach(function(d) {
+    getDay(d).forEach(function(w) {
+      if (!catStats[w.pos]) catStats[w.pos] = { total: 0, learned: 0 };
+      catStats[w.pos].learned++;
+    });
+  });
+
+  // SRS stats
+  const srsTotal = Object.keys(state.srsData).length;
+  const srsDue   = getDueSrsWords().length;
+  const srsLearned = Object.values(state.srsData).filter(function(d) { return d.repetitions >= 2; }).length;
+
+  area.innerHTML = '';
+
+  // Big ring
+  const topRow = document.createElement('div');
+  topRow.style.cssText = 'display:flex;align-items:center;gap:2rem;margin-bottom:2rem;flex-wrap:wrap';
+
+  const ringWrap = document.createElement('div');
+  ringWrap.style.textAlign = 'center';
+  ringWrap.innerHTML = '<svg width="110" height="110" viewBox="0 0 110 110" style="transform:rotate(-90deg)">'
+    + '<circle cx="55" cy="55" r="44" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="7"/>'
+    + '<circle cx="55" cy="55" r="44" fill="none" stroke="#c084fc" stroke-width="7"'
+    + ' stroke-dasharray="' + dash + ' ' + circ.toFixed(1) + '" stroke-linecap="round"/>'
+    + '</svg>'
+    + '<div style="margin-top:-82px;font-family:\'DM Mono\',monospace;font-size:1.4rem;color:var(--accent)">' + pct + '%</div>'
+    + '<div style="margin-top:56px;font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em">cours complété</div>';
+  topRow.appendChild(ringWrap);
+
+  const miniGrid = document.createElement('div');
+  miniGrid.style.cssText = 'flex:1;min-width:160px;display:grid;grid-template-columns:1fr 1fr;gap:10px';
+
+  function miniCard(val, lbl, color) {
+    return '<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">'
+      + '<div style="font-family:\'DM Mono\',monospace;font-size:1.3rem;color:' + color + '">' + val + '</div>'
+      + '<div style="font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em">' + lbl + '</div>'
+      + '</div>';
+  }
+
+  miniGrid.innerHTML =
+    miniCard(state.totalWords, 'mots appris', 'var(--success)') +
+    miniCard(state.streak, 'jours de suite', 'var(--accent)') +
+    miniCard(srsDue, 'SRS en attente', 'var(--warning)') +
+    miniCard(srsLearned, 'SRS consolidés', 'var(--accent2)');
+  topRow.appendChild(miniGrid);
+  area.appendChild(topRow);
+
+  // Category bars
+  const catTitle = document.createElement('div');
+  catTitle.className = 'section-title';
+  catTitle.textContent = 'Par catégorie grammaticale';
+  area.appendChild(catTitle);
+
+  Object.entries(catStats).forEach(function(entry) {
+    const pos = entry[0]; const s = entry[1];
+    const p = Math.round(s.learned / s.total * 100);
+    const pc = posClass(pos);
+    const row = document.createElement('div');
+    row.style.marginBottom = '10px';
+    const labelRow = document.createElement('div');
+    labelRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:4px';
+    labelRow.innerHTML = '<span class="badge-pos ' + pc + '">' + pos + '</span>'
+      + '<span style="font-family:\'DM Mono\',monospace;font-size:0.72rem;color:var(--muted)">' + s.learned + '/' + s.total + '</span>';
+    const barBg = document.createElement('div');
+    barBg.style.cssText = 'height:3px;background:var(--surface2);border-radius:2px;overflow:hidden';
+    const barFill = document.createElement('div');
+    barFill.style.cssText = 'height:100%;width:' + p + '%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:2px;transition:width 0.6s ease';
+    barBg.appendChild(barFill);
+    row.appendChild(labelRow); row.appendChild(barBg);
+    area.appendChild(row);
+  });
+
+  // Custom words count
+  if (state.customWords.length > 0) {
+    const customTitle = document.createElement('div');
+    customTitle.className = 'section-title';
+    customTitle.style.marginTop = '1rem';
+    customTitle.textContent = 'Mots personnalisés';
+    area.appendChild(customTitle);
+    const customInfo = document.createElement('div');
+    customInfo.style.cssText = 'font-size:0.82rem;color:var(--muted)';
+    customInfo.textContent = state.customWords.length + ' mot(s) ajouté(s) manuellement, tous intégrés au SRS.';
+    area.appendChild(customInfo);
+  }
+
+  // Activity heatmap (last 16 weeks)
+  const hmTitle = document.createElement('div');
+  hmTitle.className = 'section-title';
+  hmTitle.style.marginTop = '1.5rem';
+  hmTitle.textContent = 'Activité (16 semaines)';
+  area.appendChild(hmTitle);
+
+  // Total minutes stat
+  const totalMins = Object.values(state.activityLog).reduce(function(sum, v) {
+    return sum + (typeof v === 'object' ? (v.minutes || 0) : 0);
+  }, 0);
+  const minsDisplay = totalMins >= 60
+    ? Math.floor(totalMins / 60) + 'h' + (totalMins % 60 > 0 ? (totalMins % 60) + 'min' : '')
+    : totalMins + ' min';
+  const minsInfo = document.createElement('div');
+  minsInfo.style.cssText = 'font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem';
+  minsInfo.innerHTML = '⏱ Temps total passé : <strong style="color:var(--accent)">' + minsDisplay + '</strong>';
+  area.appendChild(minsInfo);
+
+  const hmWrap = document.createElement('div');
+  hmWrap.className = 'heatmap-wrap';
+  const hmGrid = document.createElement('div');
+  hmGrid.className = 'heatmap-grid';
+
+  // Build 16 weeks of data ending today
+  const today2 = new Date();
+  today2.setHours(0, 0, 0, 0);
+  const startDate = new Date(today2);
+  startDate.setDate(today2.getDate() - 7 * 16 + 1);
+
+  // Find max words for scaling
+  const vals = Object.values(state.activityLog).map(function(v) {
+    return typeof v === 'object' ? (v.words || 0) : (v || 0);
+  });
+  const maxVal = vals.length > 0 ? Math.max.apply(null, vals) : 1;
+
+  for (let w = 0; w < 16; w++) {
+    const col = document.createElement('div');
+    col.className = 'heatmap-col';
+    for (let d = 0; d < 7; d++) {
+      const cellDate = new Date(startDate);
+      cellDate.setDate(startDate.getDate() + w * 7 + d);
+      const key = cellDate.toISOString().slice(0, 10);
+      const entry = state.activityLog[key];
+      const count = entry ? (typeof entry === 'object' ? (entry.words || 0) : entry) : 0;
+      const mins  = entry ? (typeof entry === 'object' ? (entry.minutes || 0) : 0) : 0;
+
+      const cell = document.createElement('div');
+      cell.className = 'heatmap-cell';
+      if (count > 0) {
+        const ratio = count / maxVal;
+        if (ratio > 0.75) cell.classList.add('h4');
+        else if (ratio > 0.5) cell.classList.add('h3');
+        else if (ratio > 0.25) cell.classList.add('h2');
+        else cell.classList.add('h1');
+      }
+      const dateStr = cellDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+      let tooltip = dateStr;
+      if (count > 0) tooltip += ' — ' + count + ' mot(s)';
+      if (mins > 0)  tooltip += ' · ' + mins + ' min';
+      cell.title = tooltip;
+      col.appendChild(cell);
+    }
+    hmGrid.appendChild(col);
+  }
+  hmWrap.appendChild(hmGrid);
+
+  // Legend
+  const legend = document.createElement('div');
+  legend.style.cssText = 'display:flex;align-items:center;gap:4px;margin-top:6px;font-size:0.62rem;color:var(--muted)';
+  legend.innerHTML = 'Moins '
+    + ['','h1','h2','h3','h4'].map(function(c) {
+        return '<div style="width:11px;height:11px;border-radius:2px" class="heatmap-cell ' + c + '"></div>';
+      }).join('')
+    + ' Plus';
+  hmWrap.appendChild(legend);
+  area.appendChild(hmWrap);
+
+  // Reset button
+  const resetRow = document.createElement('div');
+  resetRow.style.cssText = 'margin-top:2rem;text-align:center';
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'btn btn-danger';
+  resetBtn.textContent = 'Réinitialiser toute la progression';
+  resetBtn.onclick = function() {
+    if (confirm('Êtes-vous sûr ? Toute la progression sera perdue.')) {
+      localStorage.removeItem('kr_state_v2');
+      location.reload();
+    }
+  };
+  resetRow.appendChild(resetBtn);
+  area.appendChild(resetRow);
+}
+
+// ─── FAVORITES ────────────────────────────────────────────────────────────────
+function toggleFavorite(kr, starEl) {
+  const idx = state.favorites.indexOf(kr);
+  if (idx === -1) {
+    state.favorites.push(kr);
+    if (starEl) { starEl.classList.add('active'); }
+  } else {
+    state.favorites.splice(idx, 1);
+    if (starEl) { starEl.classList.remove('active'); }
+  }
+  saveState(state);
+}
+
+function renderFavoritesPanel() {
+  const area = document.getElementById('favorites-area');
+  area.innerHTML = '';
+
+  if (state.favorites.length === 0) {
+    area.innerHTML = '<div class="fav-empty">Aucun favori pour l\'instant.<br>Clique sur ★ après un exercice pour en ajouter !</div>';
+    return;
+  }
+
+  const vocab = allVocab();
+  const favWords = state.favorites.map(function(kr) {
+    return vocab.find(function(w) { return w.kr === kr; });
+  }).filter(Boolean);
+
+  // Practice button
+  const actTop = document.createElement('div');
+  actTop.className = 'action-row';
+  actTop.style.marginBottom = '1rem';
+  const btnPractice = document.createElement('button');
+  btnPractice.className = 'btn btn-primary';
+  btnPractice.textContent = 'Pratiquer mes favoris (' + favWords.length + ')';
+  btnPractice.onclick = function() {
+    showTab('learn');
+    startReviewGame(favWords.slice(0, 10));
+  };
+  actTop.appendChild(btnPractice);
+  area.appendChild(actTop);
+
+  const grid = document.createElement('div');
+  grid.className = 'review-grid';
+
+  favWords.forEach(function(w) {
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    item.style.cursor = 'pointer';
+
+    const topRowF = document.createElement('div');
+    topRowF.style.cssText = 'display:flex;justify-content:space-between;align-items:flex-start';
+
+    const leftF = document.createElement('div');
+    const krEl = document.createElement('div'); krEl.className = 'review-kr'; krEl.textContent = w.kr;
+    const romEl = document.createElement('div'); romEl.className = 'roman'; romEl.textContent = window.romanize(w.kr);
+    const enEl = document.createElement('div'); enEl.className = 'review-en'; enEl.textContent = w.en;
+    const posEl = document.createElement('span'); posEl.className = 'badge-pos ' + posClass(w.pos); posEl.textContent = w.pos;
+    leftF.appendChild(krEl); leftF.appendChild(romEl); leftF.appendChild(enEl); leftF.appendChild(posEl);
+
+    const star = document.createElement('span');
+    star.className = 'fav-star active';
+    star.textContent = '★';
+    star.onclick = function(e) {
+      e.stopPropagation();
+      toggleFavorite(w.kr, null);
+      renderFavoritesPanel();
+    };
+
+    topRowF.appendChild(leftF); topRowF.appendChild(star);
+    item.appendChild(topRowF);
+    item.onclick = function() { speak(w.kr); };
+    grid.appendChild(item);
+  });
+  area.appendChild(grid);
+}
+
+// ─── PHRASES PANEL ─────────────────────────────────────────────────────────────
+let phraseQueue = [];
+let phraseIdx   = 0;
+let phraseScore = { correct: 0, wrong: 0 };
+let phraseAnswered = false;
+
+function renderPhrasesPanel() {
+  const area = document.getElementById('phrases-area');
+  area.innerHTML = '';
+
+  // Build pool: learned words that have an example sentence
+  const learned = [];
+  state.completedDays.forEach(function(d) {
+    getDay(d).forEach(function(w) { if (w.ex) learned.push(w); });
+  });
+  state.customWords.forEach(function(w) { if (w.ex) learned.push(w); });
+
+  if (learned.length < 4) {
+    area.innerHTML = '<div class="empty-state">Complète au moins quelques jours pour débloquer ce mode !<br><span style="font-size:0.8rem;opacity:0.6">Il te faut des mots avec des phrases d\'exemple.</span></div>';
+    return;
+  }
+
+  phraseQueue = shuffle(learned);
+  phraseIdx   = 0;
+  phraseScore = { correct: 0, wrong: 0, startTime: Date.now() };
+  phraseAnswered = false;
+
+  const banner = document.createElement('div');
+  banner.style.cssText = 'font-size:0.8rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.6';
+  banner.innerHTML = 'La phrase apparaît avec le mot <strong style="color:var(--accent)">masqué</strong>. Trouve lequel des 4 mots complète la phrase.';
+  area.appendChild(banner);
+
+  const gameDiv = document.createElement('div');
+  gameDiv.id = 'phrase-game';
+  area.appendChild(gameDiv);
+  renderPhraseQuestion();
+}
+
+function renderPhraseQuestion() {
+  const game = document.getElementById('phrase-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  if (phraseIdx >= phraseQueue.length || phraseIdx >= 15) {
+    renderPhraseResult();
+    return;
+  }
+
+  const word = phraseQueue[phraseIdx];
+  phraseAnswered = false;
+
+  // Counter + progress
+  const total = Math.min(phraseQueue.length, 15);
+  const counter = document.createElement('div');
+  counter.className = 'eval-counter';
+  counter.textContent = (phraseIdx + 1) + ' / ' + total;
+  game.appendChild(counter);
+
+  const pb = document.createElement('div'); pb.className = 'progress-bar'; pb.style.cssText = 'width:100%;margin-bottom:1rem';
+  const pf = document.createElement('div'); pf.className = 'progress-fill';
+  pf.style.width = Math.round(phraseIdx / total * 100) + '%';
+  pb.appendChild(pf); game.appendChild(pb);
+
+  const card = document.createElement('div');
+  card.className = 'sentence-card';
+
+  // Category badge
+  const catBadge = document.createElement('span');
+  catBadge.className = 'badge-pos ' + posClass(word.pos);
+  catBadge.textContent = word.pos;
+  catBadge.style.display = 'block';
+  catBadge.style.textAlign = 'center';
+  catBadge.style.marginBottom = '1rem';
+  card.appendChild(catBadge);
+
+  // Sentence with blank (replace the Korean word with a blank)
+  const sentenceDiv = document.createElement('div');
+  sentenceDiv.className = 'sentence-kr';
+  const ex = word.ex || '';
+  if (ex.includes(word.kr)) {
+    const parts = ex.split(word.kr);
+    sentenceDiv.appendChild(document.createTextNode(parts[0]));
+    const blank = document.createElement('span');
+    blank.className = 'sentence-blank';
+    blank.textContent = '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0';
+    sentenceDiv.appendChild(blank);
+    sentenceDiv.appendChild(document.createTextNode(parts.slice(1).join(word.kr)));
+  } else {
+    sentenceDiv.textContent = ex;
+  }
+  card.appendChild(sentenceDiv);
+
+  // Translation hint
+  const transHint = document.createElement('div');
+  transHint.style.cssText = 'text-align:center;font-size:0.78rem;color:var(--muted);margin-bottom:1.25rem;font-style:italic';
+  transHint.textContent = '"' + word.en + '"';
+  card.appendChild(transHint);
+
+  // 4 options: correct + 3 distractors (same pos preferred)
+  const vocab = allVocab();
+  let pool = vocab.filter(function(v) { return v.kr !== word.kr && v.pos === word.pos; });
+  if (pool.length < 3) pool = vocab.filter(function(v) { return v.kr !== word.kr; });
+  const distractors = shuffle(pool).slice(0, 3);
+  const options = shuffle([word].concat(distractors));
+
+  const optGrid = document.createElement('div');
+  optGrid.className = 'sentence-options';
+
+  options.forEach(function(opt) {
+    const btn = document.createElement('button');
+    btn.className = 'sentence-opt';
+    btn.textContent = opt.kr;
+    btn.title = window.romanize(opt.kr);
+    btn.onclick = function() {
+      if (phraseAnswered) return;
+      phraseAnswered = true;
+
+      const isCorrect = opt.kr === word.kr;
+      options.forEach(function(o, j) {
+        const b = optGrid.querySelectorAll('.sentence-opt')[j];
+        b.disabled = true;
+        if (o.kr === word.kr) b.classList.add('correct');
+        else if (o.kr === opt.kr && !isCorrect) b.classList.add('wrong');
+      });
+
+      if (isCorrect) phraseScore.correct++;
+      else phraseScore.wrong++;
+
+      // Feedback
+      const fb = document.createElement('div');
+      fb.className = 'eval-feedback ' + (isCorrect ? 'good' : 'bad');
+      fb.innerHTML = isCorrect
+        ? '✓ Correct ! <span style="font-family:\'Noto Sans KR\',sans-serif">' + word.kr + '</span> — ' + word.en
+        : '✗ C\'était : <span style="font-family:\'Noto Sans KR\',sans-serif">' + word.kr + '</span> (' + word.en + ')';
+      card.appendChild(fb);
+
+      speak(word.ex || word.kr);
+      setTimeout(function() { phraseIdx++; renderPhraseQuestion(); }, isCorrect ? 900 : 1800);
+    };
+    optGrid.appendChild(btn);
+  });
+  card.appendChild(optGrid);
+
+  // Score row
+  const scoreBar = document.createElement('div');
+  scoreBar.style.cssText = 'display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;font-family:"DM Mono",monospace;font-size:0.75rem';
+  scoreBar.innerHTML = '<span style="color:var(--success)">✓ ' + phraseScore.correct + '</span>'
+    + '<span style="color:var(--danger)">✗ ' + phraseScore.wrong + '</span>';
+  card.appendChild(scoreBar);
+
+  game.appendChild(card);
+}
+
+function renderPhraseResult() {
+  const game = document.getElementById('phrase-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  const total = phraseScore.correct + phraseScore.wrong;
+  const pct   = total > 0 ? Math.round(phraseScore.correct / total * 100) : 0;
+
+  // Save time to activity log
+  const todayKeyP = new Date().toISOString().slice(0, 10);
+  const sessionMinsP = Math.round((Date.now() - (phraseScore.startTime || Date.now())) / 60000);
+  if (!state.activityLog[todayKeyP]) state.activityLog[todayKeyP] = { words: 0, minutes: 0 };
+  state.activityLog[todayKeyP].minutes += sessionMinsP;
+  saveState(state);
+  const circ  = 2 * Math.PI * 28;
+  const dash  = Math.round((pct / 100) * circ);
+
+  const screen = document.createElement('div');
+  screen.className = 'result-screen';
+
+  const ring = document.createElement('div');
+  ring.className = 'score-ring';
+  ring.innerHTML = '<svg width="72" height="72" viewBox="0 0 72 72">'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="#c084fc" stroke-width="5"'
+    + ' stroke-dasharray="' + dash + ' ' + circ.toFixed(1) + '" stroke-linecap="round"/>'
+    + '</svg><div class="score-ring-text">' + pct + '%</div>';
+  screen.appendChild(ring);
+
+  const title = document.createElement('div');
+  title.className = 'result-title';
+  title.textContent = pct >= 90 ? '완벽해요! 🎉' : pct >= 70 ? '잘했어요! 👍' : '계속해봐요! 💪';
+  screen.appendChild(title);
+
+  const sub = document.createElement('div');
+  sub.className = 'result-sub';
+  sub.textContent = total + ' phrases, ' + phraseScore.correct + ' correctes.';
+  screen.appendChild(sub);
+
+  const actRow = document.createElement('div');
+  actRow.className = 'action-row';
+
+  const btnAgain = document.createElement('button');
+  btnAgain.className = 'btn btn-primary';
+  btnAgain.textContent = 'Rejouer';
+  btnAgain.onclick = function() { renderPhrasesPanel(); };
+  actRow.appendChild(btnAgain);
+
+  const btnLearn = document.createElement('button');
+  btnLearn.className = 'btn';
+  btnLearn.textContent = 'Apprendre';
+  btnLearn.onclick = function() { showTab('learn'); };
+  actRow.appendChild(btnLearn);
+  screen.appendChild(actRow);
+  game.appendChild(screen);
+}
+
+// ─── THEME TOGGLE ────────────────────────────────────────────────────────────
+(function() {
+  if (localStorage.getItem('kr_theme') === 'light') {
+    document.body.classList.add('light');
+  }
+})();
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  localStorage.setItem('kr_theme', isLight ? 'light' : 'dark');
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = isLight ? '🌙 Sombre' : '☀️ Clair';
+}
+// Set initial button label
+(function() {
+  const btn = document.getElementById('theme-btn');
+  if (btn && document.body.classList.contains('light')) btn.textContent = '🌙 Sombre';
+})();
+
+// ─── TYPING / KEYBOARD MODE ──────────────────────────────────────────────────
+let typingQueue = [];
+let typingIdx   = 0;
+let typingScore = { correct: 0, wrong: 0, skipped: 0 };
+
+function renderTypingPanel() {
+  const area = document.getElementById('typing-area');
+  area.innerHTML = '';
+
+  // Build pool from learned words
+  const learned = [];
+  state.completedDays.forEach(function(d) { getDay(d).forEach(function(w) { learned.push(w); }); });
+  state.customWords.forEach(function(w) { learned.push(w); });
+
+  if (learned.length === 0) {
+    area.innerHTML = '<div class="empty-state">Complète au moins un jour pour débloquer ce mode !</div>';
+    return;
+  }
+
+  typingQueue = shuffle(learned);
+  typingIdx   = 0;
+  typingScore = { correct: 0, wrong: 0, skipped: 0, startTime: Date.now() };
+
+  const infoBox = document.createElement('div');
+  infoBox.className = 'srs-info-box';
+  infoBox.innerHTML = '<strong>Mode Écriture</strong> — La traduction s\'affiche, tu tapes le mot coréen correspondant. Tu peux utiliser un clavier coréen (iOS/Android/PC) ou la romanisation. Un bouton "Indice" révèle la romanisation si besoin.';
+  area.appendChild(infoBox);
+
+  const gameDiv = document.createElement('div');
+  gameDiv.id = 'typing-game';
+  area.appendChild(gameDiv);
+  renderTypingQuestion();
+}
+
+function renderTypingQuestion() {
+  const game = document.getElementById('typing-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  const maxQ = Math.min(typingQueue.length, 20);
+  if (typingIdx >= maxQ) {
+    renderTypingResult();
+    return;
+  }
+
+  const word = typingQueue[typingIdx];
+  let hintShown = false;
+  let answered  = false;
+
+  // Counter + progress
+  const counter = document.createElement('div');
+  counter.className = 'eval-counter';
+  counter.textContent = (typingIdx + 1) + ' / ' + maxQ;
+  game.appendChild(counter);
+
+  const pb = document.createElement('div'); pb.className = 'progress-bar'; pb.style.cssText = 'width:100%;margin-bottom:1rem';
+  const pf = document.createElement('div'); pf.className = 'progress-fill';
+  pf.style.width = Math.round(typingIdx / maxQ * 100) + '%';
+  pb.appendChild(pf); game.appendChild(pb);
+
+  const card = document.createElement('div');
+  card.className = 'typing-card';
+
+  // POS badge
+  const posBadge = document.createElement('span');
+  posBadge.className = 'badge-pos ' + posClass(word.pos);
+  posBadge.style.cssText = 'display:block;text-align:center;margin-bottom:1rem';
+  posBadge.textContent = word.pos;
+  card.appendChild(posBadge);
+
+  // Prompt
+  const prompt = document.createElement('div');
+  prompt.className = 'typing-prompt';
+  prompt.textContent = 'Tape le mot coréen pour :';
+  card.appendChild(prompt);
+
+  // Word to translate
+  const wordEn = document.createElement('div');
+  wordEn.className = 'typing-word-en';
+  wordEn.textContent = word.en;
+  card.appendChild(wordEn);
+
+  if (word.ex) {
+    const hint = document.createElement('div');
+    hint.className = 'typing-word-hint';
+    hint.textContent = word.ex;
+    card.appendChild(hint);
+  }
+
+  // Input
+  const inputWrap = document.createElement('div');
+  inputWrap.className = 'typing-input-wrap';
+  const input = document.createElement('input');
+  input.className = 'typing-input';
+  input.placeholder = '여기에 입력하세요…';
+  input.autocomplete = 'off';
+  input.autocorrect = 'off';
+  input.autocapitalize = 'off';
+  input.spellcheck = false;
+  inputWrap.appendChild(input);
+  card.appendChild(inputWrap);
+
+  // Hint button (romanization)
+  const hintBtn = document.createElement('button');
+  hintBtn.className = 'typing-hint-btn';
+  hintBtn.textContent = '💡 Voir la romanisation';
+  hintBtn.onclick = function() {
+    if (!hintShown) {
+      hintShown = true;
+      hintBtn.textContent = window.romanize(word.kr);
+      hintBtn.style.color = 'var(--accent)';
+      hintBtn.style.textDecoration = 'none';
+    }
+  };
+  card.appendChild(hintBtn);
+
+  // Score row
+  const scoreBar = document.createElement('div');
+  scoreBar.style.cssText = 'display:flex;justify-content:center;gap:1.5rem;margin-top:0.5rem;font-family:"DM Mono",monospace;font-size:0.75rem';
+  scoreBar.innerHTML = '<span style="color:var(--success)">✓ ' + typingScore.correct + '</span>'
+    + '<span style="color:var(--danger)">✗ ' + typingScore.wrong + '</span>';
+  card.appendChild(scoreBar);
+
+  game.appendChild(card);
+
+  // Focus input
+  setTimeout(function() { input.focus(); }, 100);
+
+  function checkAnswer() {
+    if (answered) return;
+    const typed = input.value.trim();
+    if (!typed) return;
+    answered = true;
+
+    const isCorrect = typed === word.kr;
+    // Also accept if romanization typed (loose match lowercased)
+    const isRomanCorrect = typed.toLowerCase() === window.romanize(word.kr).toLowerCase();
+
+    if (isCorrect || isRomanCorrect) {
+      typingScore.correct++;
+      input.classList.add('correct-input');
+      input.value = word.kr;
+      input.disabled = true;
+      const fb = document.createElement('div');
+      fb.className = 'eval-feedback good';
+      fb.style.marginTop = '0.75rem';
+      fb.textContent = '✓ 정확해요 !';
+      card.insertBefore(fb, scoreBar);
+      speak(word.kr);
+      setTimeout(function() { typingIdx++; renderTypingQuestion(); }, 800);
+    } else {
+      typingScore.wrong++;
+      input.classList.add('wrong-input');
+      input.disabled = true;
+      // Show correction
+      const corrDiv = document.createElement('div');
+      corrDiv.className = 'typing-correction';
+      corrDiv.textContent = word.kr;
+      const romDiv = document.createElement('div');
+      romDiv.className = 'typing-roman';
+      romDiv.textContent = window.romanize(word.kr);
+      card.insertBefore(romDiv, scoreBar);
+      card.insertBefore(corrDiv, romDiv);
+      speak(word.kr);
+      setTimeout(function() { typingIdx++; renderTypingQuestion(); }, 2000);
+    }
+  }
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') checkAnswer();
+  });
+
+  // Submit button
+  const submitBtn = document.createElement('button');
+  submitBtn.className = 'btn btn-primary';
+  submitBtn.style.cssText = 'width:100%;margin-top:0.75rem';
+  submitBtn.textContent = 'Valider ↵';
+  submitBtn.onclick = checkAnswer;
+  card.appendChild(submitBtn);
+
+  // Skip button
+  const skipBtn = document.createElement('button');
+  skipBtn.className = 'btn';
+  skipBtn.style.cssText = 'width:100%;margin-top:6px;font-size:0.75rem';
+  skipBtn.textContent = 'Passer →';
+  skipBtn.onclick = function() {
+    if (answered) return;
+    answered = true;
+    typingScore.skipped++;
+    typingIdx++;
+    renderTypingQuestion();
+  };
+  card.appendChild(skipBtn);
+}
+
+function renderTypingResult() {
+  const game = document.getElementById('typing-game');
+  if (!game) return;
+  game.innerHTML = '';
+
+  const total = typingScore.correct + typingScore.wrong + typingScore.skipped;
+  const pct   = total > 0 ? Math.round(typingScore.correct / (typingScore.correct + typingScore.wrong || 1) * 100) : 0;
+
+  // Save time to activity log
+  const todayKeyT = new Date().toISOString().slice(0, 10);
+  const sessionMinsT = Math.round((Date.now() - (typingScore.startTime || Date.now())) / 60000);
+  if (!state.activityLog[todayKeyT]) state.activityLog[todayKeyT] = { words: 0, minutes: 0 };
+  state.activityLog[todayKeyT].minutes += sessionMinsT;
+  saveState(state);
+  const circ  = 2 * Math.PI * 28;
+  const dash  = Math.round((pct / 100) * circ);
+
+  const screen = document.createElement('div');
+  screen.className = 'result-screen';
+
+  const ring = document.createElement('div');
+  ring.className = 'score-ring';
+  ring.innerHTML = '<svg width="72" height="72" viewBox="0 0 72 72">'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>'
+    + '<circle cx="36" cy="36" r="28" fill="none" stroke="#c084fc" stroke-width="5"'
+    + ' stroke-dasharray="' + dash + ' ' + circ.toFixed(1) + '" stroke-linecap="round"/>'
+    + '</svg><div class="score-ring-text">' + pct + '%</div>';
+  screen.appendChild(ring);
+
+  const title = document.createElement('div');
+  title.className = 'result-title';
+  title.textContent = pct >= 90 ? '완벽해요! 🎉' : pct >= 70 ? '잘했어요! 👍' : '계속해봐요! 💪';
+  screen.appendChild(title);
+
+  const sub = document.createElement('div');
+  sub.className = 'result-sub';
+  sub.textContent = typingScore.correct + ' corrects · ' + typingScore.wrong + ' erreurs · ' + typingScore.skipped + ' passés';
+  screen.appendChild(sub);
+
+  const actRow = document.createElement('div');
+  actRow.className = 'action-row';
+  const btnAgain = document.createElement('button');
+  btnAgain.className = 'btn btn-primary';
+  btnAgain.textContent = 'Rejouer';
+  btnAgain.onclick = function() { renderTypingPanel(); };
+  actRow.appendChild(btnAgain);
+  const btnLearn = document.createElement('button');
+  btnLearn.className = 'btn';
+  btnLearn.textContent = 'Apprendre';
+  btnLearn.onclick = function() { showTab('learn'); };
+  actRow.appendChild(btnLearn);
+  screen.appendChild(actRow);
+  game.appendChild(screen);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+buildDaySelector();
+updateGlobalStats();
+
+// Auto-start at the next uncompleted day
+const nextDay = state.completedDays.length > 0
+  ? Math.min(state.completedDays.length + 1, TOTAL_DAYS)
+  : 1;
+startDay(nextDay);
+</script>
+</body>
+</html>
